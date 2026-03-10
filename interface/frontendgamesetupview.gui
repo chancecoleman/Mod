@@ -544,7 +544,7 @@ guiTypes = {
 
 		background = {
 			name = "single_player_date_bg"
-			quadTextureSprite ="GFX_select_date_bg"
+			quadTextureSprite = "GFX_tiled_generic_bg_1"
 		}
 
 		containerWindowType = {
