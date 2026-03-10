@@ -1,0 +1,581 @@
+###########################################################################
+# Century of Conflict: Air Technology Extensions
+# Adds Cold War (1956+) and Modern (2000+) to air_techs_folder
+# and bba_air_techs_folder (By Blood Alone DLC).
+# Air uses Y=year axis (top→bottom). Vanilla max Y ≈ 14.
+# COC CW starts at Y=16, Modern at Y=36.
+#
+# Y positions (year rows):
+#   @COC_1950=14  @COC_1956=16  @COC_1960=18  @COC_1965=20
+#   @COC_1970=22  @COC_1975=24  @COC_1980=26  @COC_1985=28  @COC_1990=30
+#   @COC_2000=34  @COC_2005=36  @COC_2010=38  @COC_2015=40  @COC_2020=42
+#
+# X positions (aircraft type columns):
+#   x=0: Fighter aircraft track (early_fighter_tree origin ~x=300)
+#   x=2: Close air support / attack aircraft
+#   x=4: Strategic bomber track
+#   x=6: SAM / air defense
+###########################################################################
+
+technologies = {
+
+	# ── Year row variables ────────────────────────────────────────────────
+	@COC_1950 = 14
+	@COC_1956 = 16
+	@COC_1960 = 18
+	@COC_1965 = 20
+	@COC_1970 = 22
+	@COC_1975 = 24
+	@COC_1980 = 26
+	@COC_1985 = 28
+	@COC_1990 = 30
+
+	@COC_2000 = 34
+	@COC_2005 = 36
+	@COC_2010 = 38
+	@COC_2015 = 40
+	@COC_2020 = 42
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  COLD WAR ERA (1956–1990)                    available: date > 1952.1.1
+	# ══════════════════════════════════════════════════════════════════════
+
+	# ── Fighter Track (x=0) ───────────────────────────────────────────────
+
+	COC_early_jets = {
+
+		path = {
+			leads_to_tech = COC_supersonic_fighters
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		start_year = 1950
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = @COC_1950 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @COC_1950 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 1948.1.1
+		}
+
+		# MiG-15/F-86 Sabre era — first generation operational jets
+		air_superiority_efficiency = 0.05
+		fighter = {
+			air_agility = 0.05
+			air_attack = 0.10
+			air_defence = 0.05
+		}
+		cas = {
+			air_agility = 0.03
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1948.1.1
+			}
+		}
+	}
+
+	COC_supersonic_fighters = {
+
+		path = {
+			leads_to_tech = COC_3rd_gen_fighters
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1960
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = @COC_1960 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @COC_1960 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 1958.1.1
+		}
+
+		# Mach 2+ fighters: F-4 Phantom, MiG-21 — radar, missiles standard
+		air_superiority_efficiency = 0.05
+		fighter = {
+			air_agility = 0.08
+			air_attack = 0.10
+			air_defence = 0.08
+			air_range = 0.05
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1958.1.1
+			}
+		}
+	}
+
+	COC_3rd_gen_fighters = {
+
+		path = {
+			leads_to_tech = COC_4th_gen_fighters
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 1975
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = @COC_1975 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @COC_1975 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 1973.1.1
+		}
+
+		# F-15, F-16, MiG-29 — energy maneuverability, pulse-Doppler radar
+		air_superiority_efficiency = 0.08
+		fighter = {
+			air_agility = 0.10
+			air_attack = 0.12
+			air_defence = 0.10
+			air_range = 0.08
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1973.1.1
+			}
+		}
+	}
+
+	COC_4th_gen_fighters = {
+
+		research_cost = 4.0
+		start_year = 1985
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = @COC_1985 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @COC_1985 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 1983.1.1
+		}
+
+		# F-15C/E, Su-27, Eurofighter predecessors — BVR dominance
+		air_superiority_efficiency = 0.10
+		fighter = {
+			air_agility = 0.10
+			air_attack = 0.15
+			air_defence = 0.12
+			air_range = 0.10
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1983.1.1
+			}
+		}
+	}
+
+	# ── Close Air Support Track (x=2) ─────────────────────────────────────
+
+	COC_attack_helicopter = {
+
+		path = {
+			leads_to_tech = COC_advanced_attack_helicopter
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1965
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 2 y = @COC_1965 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 2 y = @COC_1965 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 1963.1.1
+		}
+
+		# UH-1 / Mi-24 era attack helicopters
+		cas = {
+			air_attack = 0.15
+			air_agility = 0.05
+		}
+		infantry = {
+			soft_attack = 0.03
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				date < 1963.1.1
+			}
+		}
+	}
+
+	COC_advanced_attack_helicopter = {
+
+		research_cost = 4.0
+		start_year = 1980
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 2 y = @COC_1980 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 2 y = @COC_1980 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 1978.1.1
+		}
+
+		# AH-64 Apache / Mi-28 — dedicated anti-tank helicopter
+		cas = {
+			air_attack = 0.20
+			air_agility = 0.05
+		}
+		infantry = {
+			hard_attack = 0.05
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				date < 1978.1.1
+			}
+		}
+	}
+
+	# ── Strategic Bomber Track (x=4) ──────────────────────────────────────
+
+	COC_jet_bomber = {
+
+		path = {
+			leads_to_tech = COC_strategic_standoff_bomber
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 1956
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 4 y = @COC_1956 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 4 y = @COC_1956 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 1954.1.1
+		}
+
+		# B-52/Tu-95/Vulcan era — strategic nuclear delivery platform
+		strategic_bomber = {
+			air_bombing = 0.15
+			air_range = 0.10
+			air_defence = 0.05
+		}
+		strategic_bomb_visibility = -0.05
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1954.1.1
+			}
+		}
+	}
+
+	COC_strategic_standoff_bomber = {
+
+		research_cost = 4.5
+		start_year = 1975
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 4 y = @COC_1975 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 4 y = @COC_1975 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 1973.1.1
+		}
+
+		# Stand-off missiles, low-observable approaches, B-1/Tu-160 era
+		strategic_bomber = {
+			air_bombing = 0.20
+			air_range = 0.15
+			air_defence = 0.08
+		}
+		strategic_bomb_visibility = -0.10
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1973.1.1
+			}
+		}
+	}
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  MODERN ERA (2000+)                           available: date > 2000.1.1
+	# ══════════════════════════════════════════════════════════════════════
+
+	COC_stealth_aircraft = {
+
+		path = {
+			leads_to_tech = COC_5th_gen_fighters
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.5
+		start_year = 2000
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = @COC_2000 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @COC_2000 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 2000.1.1
+		}
+
+		# F-22/B-2/Su-57 predecessors — low observable, supercruise
+		air_superiority_efficiency = 0.15
+		fighter = {
+			air_agility = 0.08
+			air_attack = 0.12
+			air_defence = 0.15
+			air_range = 0.12
+		}
+		strategic_bomb_visibility = -0.15
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2000.1.1
+			}
+		}
+	}
+
+	COC_5th_gen_fighters = {
+
+		path = {
+			leads_to_tech = COC_ucav
+			research_cost_coeff = 1
+		}
+
+		research_cost = 5.0
+		start_year = 2010
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = @COC_2010 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @COC_2010 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 2008.1.1
+		}
+
+		# F-35/J-20/Su-57 — sensor fusion, stealth, networked combat
+		air_superiority_efficiency = 0.15
+		fighter = {
+			air_agility = 0.10
+			air_attack = 0.15
+			air_defence = 0.15
+			air_range = 0.10
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2008.1.1
+			}
+		}
+	}
+
+	COC_ucav = {
+
+		research_cost = 4.5
+		start_year = 2020
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = @COC_2020 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @COC_2020 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 2018.1.1
+		}
+
+		# Unmanned Combat Aerial Vehicles — persistent ISR + precision strike
+		air_superiority_efficiency = 0.05
+		cas = {
+			air_attack = 0.20
+			air_agility = 0.05
+		}
+		recon_factor = 0.10
+		air_range_factor = 0.15
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2018.1.1
+			}
+		}
+	}
+
+	# ── Modern Strategic (x=4) ───────────────────────────────────────────
+
+	COC_stealth_bomber = {
+
+		research_cost = 5.5
+		start_year = 2000
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 4 y = @COC_2000 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 4 y = @COC_2000 }
+		}
+
+		categories = {
+			air_equipment
+		}
+
+		available = {
+			date > 2000.1.1
+		}
+
+		# B-2 Spirit / next-generation bombers
+		strategic_bomber = {
+			air_bombing = 0.25
+			air_range = 0.20
+			air_defence = 0.15
+		}
+		strategic_bomb_visibility = -0.25
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 2000.1.1
+			}
+		}
+	}
+}

@@ -1,0 +1,469 @@
+###########################################################################
+# Century of Conflict: Industry Technology Extensions
+# Adds Cold War (1956+) and Modern (2000+) to industry_folder.
+# Industry uses Y=year axis. Vanilla max Y ≈ 10.
+# COC CW starts at Y=12, Modern at Y=30.
+#
+# Y positions:
+#   @COC_1950=12  @COC_1956=14  @COC_1960=16  @COC_1965=18
+#   @COC_1970=20  @COC_1975=22  @COC_1980=24  @COC_1985=26  @COC_1990=28
+#   @COC_2000=32  @COC_2005=34  @COC_2010=36  @COC_2015=38  @COC_2020=40
+#
+# X positions (matching vanilla industry columns, slotsize=70):
+#   x=0:  Production efficiency / manufacturing track
+#   x=2:  Military production / conversion track
+#   x=4:  Energy / resource track
+###########################################################################
+
+technologies = {
+
+	# ── Year row variables ────────────────────────────────────────────────
+	@COC_1950 = 12
+	@COC_1956 = 14
+	@COC_1960 = 16
+	@COC_1965 = 18
+	@COC_1970 = 20
+	@COC_1975 = 22
+	@COC_1980 = 24
+	@COC_1985 = 26
+	@COC_1990 = 28
+
+	@COC_2000 = 32
+	@COC_2005 = 34
+	@COC_2010 = 36
+	@COC_2015 = 38
+	@COC_2020 = 40
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  COLD WAR ERA (1956–1990)                    available: date > 1952.1.1
+	# ══════════════════════════════════════════════════════════════════════
+
+	# ── Production Track (x=0) ────────────────────────────────────────────
+
+	COC_postwar_industry = {
+
+		path = {
+			leads_to_tech = COC_consumer_economy
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		start_year = 1950
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = @COC_1950 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 1948.1.1
+		}
+
+		# Post-war reconstruction — Marshall Plan era industrial rebuild
+		production_factory_max_efficiency_factor = 0.10
+		production_factory_efficiency_gain_factor = 0.05
+		construction_speed_arms_factory_factor = 0.10
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1948.1.1
+			}
+		}
+	}
+
+	COC_consumer_economy = {
+
+		path = {
+			leads_to_tech = COC_industrial_automation
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		start_year = 1960
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = @COC_1960 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 1958.1.1
+		}
+
+		# Consumer boom — economies of scale, mass production refinements
+		production_factory_max_efficiency_factor = 0.10
+		consumer_goods_factor = -0.03
+		production_speed_buildings_factor = 0.05
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1958.1.1
+			}
+		}
+	}
+
+	COC_industrial_automation = {
+
+		path = {
+			leads_to_tech = COC_lean_manufacturing
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1975
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = @COC_1975 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 1973.1.1
+		}
+
+		# CNC machining, industrial robots, computerized factory management
+		production_factory_max_efficiency_factor = 0.15
+		production_factory_efficiency_gain_factor = 0.08
+		production_speed_arms_factory_factor = 0.05
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1973.1.1
+			}
+		}
+	}
+
+	COC_lean_manufacturing = {
+
+		research_cost = 3.5
+		start_year = 1985
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = @COC_1985 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 1983.1.1
+		}
+
+		# Toyota Production System derivatives — just-in-time, waste reduction
+		production_factory_max_efficiency_factor = 0.10
+		production_factory_efficiency_gain_factor = 0.10
+		consumer_goods_factor = -0.02
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1983.1.1
+			}
+		}
+	}
+
+	# ── Military-Industrial Complex Track (x=2) ───────────────────────────
+
+	COC_military_industrial = {
+
+		path = {
+			leads_to_tech = COC_arms_export_industry
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1956
+
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = @COC_1956 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 1954.1.1
+		}
+
+		# Military-Industrial Complex — dedicated arms production infrastructure
+		production_speed_arms_factory_factor = 0.10
+		line_change_production_efficiency_factor = 0.10
+		production_factory_max_efficiency_factor = 0.05
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				date < 1954.1.1
+			}
+		}
+	}
+
+	COC_arms_export_industry = {
+
+		research_cost = 3.0
+		start_year = 1970
+
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = @COC_1970 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 1968.1.1
+		}
+
+		# Arms export economy — foreign sales fund domestic R&D
+		production_speed_arms_factory_factor = 0.10
+		research_speed_factor = 0.03
+		civilian_factory_use = -1
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				date < 1968.1.1
+			}
+		}
+	}
+
+	# ── Energy Track (x=4) ────────────────────────────────────────────────
+
+	COC_nuclear_power_industry = {
+
+		path = {
+			leads_to_tech = COC_oil_economy
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1960
+
+		folder = {
+			name = industry_folder
+			position = { x = 4 y = @COC_1960 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 1958.1.1
+		}
+
+		# Commercial nuclear power plants — USSR/USA energy programs
+		production_speed_industrial_complex_factor = 0.10
+		consumer_goods_factor = -0.02
+		fuel_gain_factor = 0.05
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				date < 1958.1.1
+			}
+		}
+	}
+
+	COC_oil_economy = {
+
+		research_cost = 3.0
+		start_year = 1973
+
+		folder = {
+			name = industry_folder
+			position = { x = 4 y = @COC_1970 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 1971.1.1
+		}
+
+		# Oil dependency management — OPEC crisis adaptations
+		fuel_gain_factor = 0.10
+		fuel_cost_factor = -0.10
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				date < 1971.1.1
+			}
+		}
+	}
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  MODERN ERA (2000+)                           available: date > 2000.1.1
+	# ══════════════════════════════════════════════════════════════════════
+
+	COC_digital_economy = {
+
+		path = {
+			leads_to_tech = COC_advanced_manufacturing
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 2000
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = @COC_2000 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 2000.1.1
+		}
+
+		# Internet economy — e-commerce, global supply chains, cloud services
+		production_factory_max_efficiency_factor = 0.15
+		research_speed_factor = 0.05
+		consumer_goods_factor = -0.03
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2000.1.1
+			}
+		}
+	}
+
+	COC_advanced_manufacturing = {
+
+		path = {
+			leads_to_tech = COC_additive_manufacturing
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = @COC_2010 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 2008.1.1
+		}
+
+		# Precision manufacturing, AI-optimized production, global outsourcing
+		production_factory_max_efficiency_factor = 0.15
+		production_factory_efficiency_gain_factor = 0.10
+		construction_speed_arms_factory_factor = 0.10
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2008.1.1
+			}
+		}
+	}
+
+	COC_additive_manufacturing = {
+
+		research_cost = 4.5
+		start_year = 2020
+
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = @COC_2020 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 2018.1.1
+		}
+
+		# 3D printing, distributed manufacturing, rapid prototyping
+		production_factory_max_efficiency_factor = 0.15
+		research_speed_factor = 0.08
+		production_speed_arms_factory_factor = 0.15
+		consumer_goods_factor = -0.03
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2018.1.1
+			}
+		}
+	}
+
+	COC_renewables = {
+
+		research_cost = 4.0
+		start_year = 2010
+
+		folder = {
+			name = industry_folder
+			position = { x = 4 y = @COC_2010 }
+		}
+
+		categories = {
+			industry
+		}
+
+		available = {
+			date > 2008.1.1
+		}
+
+		# Solar, wind, grid-scale storage — energy independence
+		fuel_gain_factor = 0.15
+		fuel_cost_factor = -0.15
+		consumer_goods_factor = -0.02
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				date < 2008.1.1
+			}
+		}
+	}
+}

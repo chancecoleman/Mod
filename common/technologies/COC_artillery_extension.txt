@@ -1,0 +1,425 @@
+###########################################################################
+# Century of Conflict: Artillery Technology Extensions
+# Adds Cold War (1956+) and Modern (2000+) to artillery_folder.
+# Artillery uses Y=year axis. Vanilla max Y ≈ 12.
+# COC CW starts at Y=14, Modern at Y=34.
+#
+# X positions (artillery type columns, matching vanilla):
+#   x=0:  Field artillery / howitzers (matching vanilla @anti_air=-7, @anti_tank=7, @rocket_artillery=3)
+#   x=3:  Rocket artillery / MLRS track
+#   x=-7: Anti-air track (continues vanilla anti_air column)
+###########################################################################
+
+technologies = {
+
+	# ── Year row variables ────────────────────────────────────────────────
+	@COC_1950 = 14
+	@COC_1956 = 16
+	@COC_1960 = 18
+	@COC_1965 = 20
+	@COC_1970 = 22
+	@COC_1975 = 24
+	@COC_1980 = 26
+	@COC_1985 = 28
+	@COC_1990 = 30
+
+	@COC_2000 = 34
+	@COC_2005 = 36
+	@COC_2010 = 38
+	@COC_2015 = 40
+	@COC_2020 = 42
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  COLD WAR ERA (1956–1990)                    available: date > 1956.1.1
+	# ══════════════════════════════════════════════════════════════════════
+
+	# ── Self-Propelled Artillery Track (x=0) ─────────────────────────────
+
+	COC_sp_artillery = {
+
+		path = {
+			leads_to_tech = COC_advanced_sp_artillery
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		start_year = 1956
+
+		folder = {
+			name = artillery_folder
+			position = { x = 0 y = @COC_1956 }
+		}
+
+		categories = {
+			artillery
+		}
+
+		available = {
+			date > 1954.1.1
+		}
+
+		# M109/2S1 era — fully tracked, longer range, NATO standard
+		artillery = {
+			soft_attack = 0.10
+			defense = 0.05
+		}
+		artillery_brigade = {
+			soft_attack = 0.10
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1954.1.1
+			}
+		}
+	}
+
+	COC_advanced_sp_artillery = {
+
+		path = {
+			leads_to_tech = COC_precision_artillery
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1975
+
+		folder = {
+			name = artillery_folder
+			position = { x = 0 y = @COC_1975 }
+		}
+
+		categories = {
+			artillery
+		}
+
+		available = {
+			date > 1973.1.1
+		}
+
+		# M109A3+/2S19 — improved ballistics, digital fire control
+		artillery = {
+			soft_attack = 0.10
+			defense = 0.05
+		}
+		artillery_brigade = {
+			soft_attack = 0.10
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1973.1.1
+			}
+		}
+	}
+
+	# ── Rocket Artillery / MLRS Track (x=3) ──────────────────────────────
+
+	COC_rocket_artillery_cw = {
+
+		path = {
+			leads_to_tech = COC_mlrs
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		start_year = 1960
+
+		folder = {
+			name = artillery_folder
+			position = { x = 3 y = @COC_1960 }
+		}
+
+		categories = {
+			artillery
+		}
+
+		available = {
+			date > 1958.1.1
+		}
+
+		# BM-21 Grad / Honest John — area saturation rockets
+		rocket_artillery = {
+			soft_attack = 0.15
+			hard_attack = 0.05
+		}
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				date < 1958.1.1
+			}
+		}
+	}
+
+	COC_mlrs = {
+
+		path = {
+			leads_to_tech = COC_precision_mlrs
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1975
+
+		folder = {
+			name = artillery_folder
+			position = { x = 3 y = @COC_1975 }
+		}
+
+		categories = {
+			artillery
+		}
+
+		available = {
+			date > 1973.1.1
+		}
+
+		# M270/BM-30 Smerch — heavy MLRS, massive area suppression
+		rocket_artillery = {
+			soft_attack = 0.20
+			hard_attack = 0.08
+		}
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				date < 1973.1.1
+			}
+		}
+	}
+
+	# ── Modern Anti-Air Track (x=-7) ─────────────────────────────────────
+
+	COC_sam_systems = {
+
+		path = {
+			leads_to_tech = COC_advanced_sam
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1960
+
+		folder = {
+			name = artillery_folder
+			position = { x = -7 y = @COC_1960 }
+		}
+
+		categories = {
+			anti_air
+		}
+
+		available = {
+			date > 1958.1.1
+		}
+
+		# SA-2/Hawk era surface-to-air missiles — end of prop plane dominance
+		anti_air = {
+			air_attack = 0.20
+			defense = 0.05
+		}
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				date < 1958.1.1
+			}
+		}
+	}
+
+	COC_advanced_sam = {
+
+		research_cost = 4.0
+		start_year = 1980
+
+		folder = {
+			name = artillery_folder
+			position = { x = -7 y = @COC_1980 }
+		}
+
+		categories = {
+			anti_air
+		}
+
+		available = {
+			date > 1978.1.1
+		}
+
+		# S-300/Patriot era — long-range multi-target SAM
+		anti_air = {
+			air_attack = 0.25
+			defense = 0.08
+		}
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				date < 1978.1.1
+			}
+		}
+	}
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  MODERN ERA (2000+)                           available: date > 2000.1.1
+	# ══════════════════════════════════════════════════════════════════════
+
+	COC_precision_artillery = {
+
+		path = {
+			leads_to_tech = COC_precision_mlrs
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 2000
+
+		folder = {
+			name = artillery_folder
+			position = { x = 0 y = @COC_2000 }
+		}
+
+		categories = {
+			artillery
+		}
+
+		available = {
+			date > 2000.1.1
+		}
+
+		# GPS-guided Excalibur shells — one-round accuracy
+		artillery = {
+			soft_attack = 0.15
+			defense = 0.05
+		}
+		artillery_brigade = {
+			soft_attack = 0.15
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2000.1.1
+			}
+		}
+	}
+
+	COC_precision_mlrs = {
+
+		path = {
+			leads_to_tech = COC_hypersonic_strike
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 2005
+
+		folder = {
+			name = artillery_folder
+			position = { x = 3 y = @COC_2005 }
+		}
+
+		categories = {
+			artillery
+		}
+
+		available = {
+			date > 2003.1.1
+		}
+
+		# HIMARS/MLRS precision-guided munitions, deep strike
+		rocket_artillery = {
+			soft_attack = 0.20
+			hard_attack = 0.10
+		}
+		air_range_factor = 0.15
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2003.1.1
+			}
+		}
+	}
+
+	COC_hypersonic_strike = {
+
+		research_cost = 5.0
+		start_year = 2020
+
+		folder = {
+			name = artillery_folder
+			position = { x = 3 y = @COC_2020 }
+		}
+
+		categories = {
+			artillery
+		}
+
+		available = {
+			date > 2018.1.1
+		}
+
+		# Hypersonic glide vehicles — Mach 5+, defeat existing defenses
+		rocket_artillery = {
+			soft_attack = 0.25
+			hard_attack = 0.15
+		}
+		strategic_bomb_visibility = -0.10
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 2018.1.1
+			}
+		}
+	}
+
+	COC_iads = {
+
+		research_cost = 4.5
+		start_year = 2000
+
+		folder = {
+			name = artillery_folder
+			position = { x = -7 y = @COC_2000 }
+		}
+
+		categories = {
+			anti_air
+		}
+
+		available = {
+			date > 2000.1.1
+		}
+
+		# Integrated Air Defense Systems — S-400/THAAD era
+		anti_air = {
+			air_attack = 0.30
+			defense = 0.10
+		}
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				date < 2000.1.1
+			}
+		}
+	}
+}

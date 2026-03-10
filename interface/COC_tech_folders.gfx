@@ -1,18 +1,9 @@
 ###########################################################################
 # Century of Conflict: Tech Folder GFX definitions
-# Sprite definitions for the COC Cold War technology folder.
-# Using vanilla sprites as placeholders until custom art is created.
+# Placeholder file — COC extends vanilla folders directly.
+# Custom art can be added here when available.
 ###########################################################################
 
 spriteTypes = {
-
-	# Tab button for COC_coldwar_folder
-	# Reuses the engineering tab sprite (80x55 px, 2 frames: normal/hover)
-	# Replace with custom art when available: gfx/interface/COC_coldwar_tab.dds
-	spriteType = {
-		name = "GFX_COC_coldwar_folder_tab"
-		texturefile = "gfx/interface/techtree/engineering_tab.dds"
-		noOfFrames = 2
-	}
 
 }

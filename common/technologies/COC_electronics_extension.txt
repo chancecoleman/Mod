@@ -1,0 +1,599 @@
+###########################################################################
+# Century of Conflict: Electronics & Industry Technology Extensions
+# Adds Cold War (1950+) and Modern (2000+) to electronics_folder.
+# Electronics uses Y=year axis. Vanilla max Y ≈ 14, slotsize 60px.
+# COC CW starts at Y=16, Modern at Y=36.
+#
+# This file replaces the content formerly in coldwar_electronics.txt and
+# coldwar_nuclear.txt — those techs now live in the proper vanilla folder.
+#
+# Y positions:
+#   @COC_1950=16  @COC_1955=18  @COC_1960=20  @COC_1965=22
+#   @COC_1968=23  @COC_1970=24  @COC_1975=26  @COC_1980=28
+#   @COC_1985=30  @COC_1990=32
+#   @COC_2000=36  @COC_2005=38  @COC_2010=40  @COC_2015=42  @COC_2020=44
+#
+# X positions (matching vanilla electronics layout, slotsize=60):
+#   x=3:  Computing / electronics track (vanilla @computing=3)
+#   x=8:  Communications / signals
+#   x=13: Nuclear weapons track (vanilla atomic_research_tree ~x=13)
+###########################################################################
+
+technologies = {
+
+	# ── Year row variables (note: electronics slotsize=60) ────────────────
+	@COC_1950 = 16
+	@COC_1955 = 18
+	@COC_1960 = 20
+	@COC_1965 = 22
+	@COC_1968 = 23
+	@COC_1970 = 24
+	@COC_1975 = 26
+	@COC_1980 = 28
+	@COC_1985 = 30
+	@COC_1990 = 32
+
+	@COC_2000 = 36
+	@COC_2005 = 38
+	@COC_2010 = 40
+	@COC_2015 = 42
+	@COC_2020 = 44
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  COLD WAR ERA (1950–1990)
+	# ══════════════════════════════════════════════════════════════════════
+
+	# ── Computing / Electronics Track (x=3) ──────────────────────────────
+
+	COC_early_computing = {
+
+		path = {
+			leads_to_tech = COC_transistor_tech
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1955
+
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = @COC_1955 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 1953.1.1
+		}
+
+		# First-generation mainframes — ENIAC, UNIVAC era
+		research_speed_factor = 0.03
+		production_speed_buildings_factor = 0.02
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1953.1.1
+			}
+		}
+	}
+
+	COC_transistor_tech = {
+
+		path = {
+			leads_to_tech = COC_integrated_circuits
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		start_year = 1960
+
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = @COC_1960 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 1958.1.1
+		}
+
+		# Transistors replace vacuum tubes — smaller, faster, reliable
+		research_speed_factor = 0.05
+		encryption = 1
+		coordination_bonus = 0.03
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1958.1.1
+			}
+		}
+	}
+
+	COC_integrated_circuits = {
+
+		path = {
+			leads_to_tech = COC_digital_comms
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		start_year = 1968
+
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = @COC_1968 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 1966.1.1
+		}
+
+		# ICs enable modern computers, precision munitions, digital systems
+		research_speed_factor = 0.05
+		production_speed_buildings_factor = 0.03
+		coordination_bonus = 0.05
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1966.1.1
+			}
+		}
+	}
+
+	COC_digital_comms = {
+
+		path = {
+			leads_to_tech = COC_electronic_warfare_sys
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1975
+
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = @COC_1975 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 1973.1.1
+		}
+
+		# ARPANET / secure military digital networks
+		research_speed_factor = 0.07
+		coordination_bonus = 0.05
+		supply_consumption_factor = -0.03
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1973.1.1
+			}
+		}
+	}
+
+	COC_electronic_warfare_sys = {
+
+		research_cost = 3.5
+		start_year = 1980
+
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = @COC_1980 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 1978.1.1
+		}
+
+		# ECM/ECCM: jamming, signals intelligence, radar disruption
+		air_superiority_efficiency = 0.05
+		encryption = 1
+		decryption = 1
+		recon_factor = 0.05
+		enemy_army_bonus_air_superiority_factor = -0.05
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 2
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1978.1.1
+			}
+		}
+	}
+
+	# ── Satellite / Intelligence Track (x=8) ─────────────────────────────
+
+	COC_satellite_intel = {
+
+		path = {
+			leads_to_tech = COC_gps_navigation
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1960
+
+		folder = {
+			name = electronics_folder
+			position = { x = 8 y = @COC_1960 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 1957.1.1
+		}
+
+		# Corona/KH-9 spy satellites — global surveillance without airspace violation
+		decryption = 2
+		recon_factor = 0.10
+		army_recon_factor = 0.10
+
+		on_research_complete = {
+			custom_effect_tooltip = COC_satellite_intel_tooltip
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1957.1.1
+			}
+		}
+	}
+
+	COC_gps_navigation = {
+
+		research_cost = 3.5
+		start_year = 1985
+
+		folder = {
+			name = electronics_folder
+			position = { x = 8 y = @COC_1985 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 1983.1.1
+		}
+
+		# Global Positioning System — first military GPS deployment
+		recon_factor = 0.08
+		army_recon_factor = 0.08
+		coordination_bonus = 0.05
+		supply_consumption_factor = -0.03
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				date < 1983.1.1
+			}
+		}
+	}
+
+	# ── Nuclear Weapons Track (x=13) ─────────────────────────────────────
+
+	COC_hydrogen_bomb = {
+
+		path = {
+			leads_to_tech = COC_tactical_nuclear_weapons
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 1952
+
+		folder = {
+			name = electronics_folder
+			position = { x = 13 y = @COC_1950 }
+		}
+
+		categories = {
+			nuclear
+		}
+
+		available = {
+			date > 1950.1.1
+			has_country_flag = COC_nuclear_capable
+		}
+
+		# Thermonuclear fusion weapon — yields of megatons, not kilotons
+		nuclear_production_factor = 0.25
+		research_speed_factor = 0.03
+
+		on_research_complete = {
+			custom_effect_tooltip = COC_hydrogen_bomb_tooltip
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 4
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1950.1.1
+			}
+		}
+	}
+
+	COC_tactical_nuclear_weapons = {
+
+		path = {
+			leads_to_tech = COC_icbm_tech
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1957
+
+		folder = {
+			name = electronics_folder
+			position = { x = 13 y = @COC_1955 }
+		}
+
+		categories = {
+			nuclear
+		}
+
+		available = {
+			date > 1955.1.1
+			has_country_flag = COC_nuclear_capable
+		}
+
+		# Battlefield nuclear weapons: nuclear artillery, atomic demolition munitions
+		nuclear_production_factor = 0.15
+		artillery = {
+			soft_attack = 0.05
+		}
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1955.1.1
+			}
+		}
+	}
+
+	COC_icbm_tech = {
+
+		path = {
+			leads_to_tech = COC_mirv_warheads
+			research_cost_coeff = 1
+		}
+
+		research_cost = 5.0
+		start_year = 1960
+
+		folder = {
+			name = electronics_folder
+			position = { x = 13 y = @COC_1960 }
+		}
+
+		categories = {
+			nuclear
+		}
+
+		available = {
+			date > 1958.1.1
+			has_country_flag = COC_nuclear_capable
+		}
+
+		# Intercontinental Ballistic Missiles — the ultimate deterrent
+		nuclear_production_factor = 0.30
+		strategic_bomb_visibility = -0.10
+
+		on_research_complete = {
+			custom_effect_tooltip = COC_icbm_tooltip
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 4
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1958.1.1
+			}
+		}
+	}
+
+	COC_mirv_warheads = {
+
+		research_cost = 5.0
+		start_year = 1968
+
+		folder = {
+			name = electronics_folder
+			position = { x = 13 y = @COC_1968 }
+		}
+
+		categories = {
+			nuclear
+		}
+
+		available = {
+			date > 1965.1.1
+			has_tech = COC_icbm_tech
+		}
+
+		# Multiple Independently targetable Reentry Vehicles
+		nuclear_production_factor = 0.25
+
+		on_research_complete = {
+			custom_effect_tooltip = COC_mirv_tooltip
+		}
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 4
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1965.1.1
+			}
+		}
+	}
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  MODERN ERA (2000+)                           available: date > 2000.1.1
+	# ══════════════════════════════════════════════════════════════════════
+
+	COC_precision_gps = {
+
+		path = {
+			leads_to_tech = COC_cyber_warfare
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 2000
+
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = @COC_2000 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 2000.1.1
+		}
+
+		# Precise GPS guidance for all munitions; real-time satellite comms
+		recon_factor = 0.10
+		army_recon_factor = 0.10
+		coordination_bonus = 0.08
+		supply_consumption_factor = -0.05
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2000.1.1
+			}
+		}
+	}
+
+	COC_cyber_warfare = {
+
+		path = {
+			leads_to_tech = COC_ai_systems
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 2005
+
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = @COC_2005 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 2003.1.1
+		}
+
+		# Offensive and defensive cyber operations — Stuxnet era
+		encryption = 2
+		decryption = 2
+		research_speed_factor = 0.05
+		enemy_army_bonus_air_superiority_factor = -0.05
+
+		ai_will_do = {
+			factor = 9
+			modifier = {
+				factor = 0
+				date < 2003.1.1
+			}
+		}
+	}
+
+	COC_ai_systems = {
+
+		research_cost = 5.0
+		start_year = 2015
+
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = @COC_2015 }
+		}
+
+		categories = {
+			computing_technology
+		}
+
+		available = {
+			date > 2013.1.1
+		}
+
+		# AI decision support, autonomous systems, big data warfare
+		research_speed_factor = 0.10
+		coordination_bonus = 0.10
+		recon_factor = 0.10
+		supply_consumption_factor = -0.05
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2013.1.1
+			}
+		}
+	}
+}

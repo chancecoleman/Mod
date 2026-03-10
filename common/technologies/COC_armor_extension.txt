@@ -1,0 +1,473 @@
+###########################################################################
+# Century of Conflict: Armor Technology Extensions
+# Adds Cold War (1956+) and Modern (2000+) sections to armour_folder
+# and nsb_armour_folder (No Step Back DLC).
+# Armor uses Y=year axis (top→bottom). Vanilla max Y ≈ 12.
+# COC CW starts at Y=14, Modern at Y=34.
+#
+# Y positions (year rows):
+#   @COC_1950=14  @COC_1956=16  @COC_1960=18  @COC_1965=20
+#   @COC_1970=22  @COC_1975=24  @COC_1980=26  @COC_1985=28  @COC_1990=30
+#   @COC_2000=34  @COC_2005=36  @COC_2010=38  @COC_2015=40  @COC_2020=42
+#
+# X positions (tank variant columns — matching vanilla layout):
+#   x=0: Main battle tank progression (light/medium→MBT)
+#   x=2: Armored fighting vehicle / IFV track
+###########################################################################
+
+technologies = {
+
+	# ── Year row variables ────────────────────────────────────────────────
+	@COC_1950 = 14
+	@COC_1956 = 16
+	@COC_1960 = 18
+	@COC_1965 = 20
+	@COC_1970 = 22
+	@COC_1975 = 24
+	@COC_1980 = 26
+	@COC_1985 = 28
+	@COC_1990 = 30
+
+	@COC_2000 = 34
+	@COC_2005 = 36
+	@COC_2010 = 38
+	@COC_2015 = 40
+	@COC_2020 = 42
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  COLD WAR ERA (1956–1990)                    available: date > 1956.1.1
+	# ══════════════════════════════════════════════════════════════════════
+
+	COC_first_gen_mbt = {
+
+		path = {
+			leads_to_tech = COC_second_gen_mbt
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		start_year = 1956
+
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = @COC_1956 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @COC_1956 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 1954.1.1
+		}
+
+		# T-54/55, M48 Patton era — first true postwar MBTs
+		medium_armor = {
+			hard_attack = 0.10
+			defense = 0.10
+			breakthrough = 0.08
+			max_organisation = 5
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1954.1.1
+			}
+		}
+	}
+
+	COC_second_gen_mbt = {
+
+		path = {
+			leads_to_tech = COC_composite_armor
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1965
+
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = @COC_1965 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @COC_1965 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 1963.1.1
+		}
+
+		# T-64/Leopard 1/M60A1 — stabilized gun, night vision
+		medium_armor = {
+			hard_attack = 0.12
+			defense = 0.12
+			breakthrough = 0.10
+			max_organisation = 5
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1963.1.1
+			}
+		}
+	}
+
+	COC_composite_armor = {
+
+		path = {
+			leads_to_tech = COC_third_gen_mbt
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1975
+
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = @COC_1975 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @COC_1975 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 1973.1.1
+		}
+
+		# Chobham / Burlington composite armor — near-impenetrable to RPGs
+		medium_armor = {
+			hard_attack = 0.05
+			defense = 0.20
+			armor_value = 0.15
+			max_organisation = 5
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1973.1.1
+			}
+		}
+	}
+
+	COC_third_gen_mbt = {
+
+		path = {
+			leads_to_tech = COC_advanced_mbt_90s
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 1980
+
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = @COC_1980 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @COC_1980 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 1978.1.1
+		}
+
+		# M1 Abrams, T-80, Leopard 2, Challenger 1
+		medium_armor = {
+			hard_attack = 0.15
+			defense = 0.15
+			breakthrough = 0.12
+			armor_value = 0.10
+			max_organisation = 5
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1978.1.1
+			}
+		}
+	}
+
+	COC_advanced_mbt_90s = {
+
+		research_cost = 4.0
+		start_year = 1990
+
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = @COC_1990 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @COC_1990 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 1988.1.1
+		}
+
+		# M1A2, Leopard 2A4, T-90 — hunter-killer, thermal imaging
+		medium_armor = {
+			hard_attack = 0.12
+			defense = 0.12
+			breakthrough = 0.10
+			armor_value = 0.08
+			max_organisation = 5
+		}
+		recon_factor = 0.05
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1988.1.1
+			}
+		}
+	}
+
+	# ── IFV/APC Track (x=2) ───────────────────────────────────────────────
+
+	COC_ifv_development = {
+
+		path = {
+			leads_to_tech = COC_advanced_ifv
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		start_year = 1965
+
+		folder = {
+			name = armour_folder
+			position = { x = 2 y = @COC_1965 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = @COC_1965 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 1963.1.1
+		}
+
+		# M113, BMP-1 — armored infantry fighting vehicles
+		mechanized = {
+			defense = 0.10
+			breakthrough = 0.08
+			max_organisation = 5
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				date < 1963.1.1
+			}
+		}
+	}
+
+	COC_advanced_ifv = {
+
+		research_cost = 3.5
+		start_year = 1980
+
+		folder = {
+			name = armour_folder
+			position = { x = 2 y = @COC_1980 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = @COC_1980 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 1978.1.1
+		}
+
+		# Bradley/BMP-2 — infantry-carrying armored with autocannon
+		mechanized = {
+			hard_attack = 0.08
+			defense = 0.12
+			breakthrough = 0.10
+			max_organisation = 5
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 0
+				date < 1978.1.1
+			}
+		}
+	}
+
+	# ══════════════════════════════════════════════════════════════════════
+	#  MODERN ERA (2000+)                           available: date > 2000.1.1
+	# ══════════════════════════════════════════════════════════════════════
+
+	COC_era_protection = {
+
+		path = {
+			leads_to_tech = COC_aps_systems
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.5
+		start_year = 2000
+
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = @COC_2000 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @COC_2000 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 2000.1.1
+		}
+
+		# Explosive Reactive Armor, trophy-system predecessors
+		medium_armor = {
+			defense = 0.15
+			armor_value = 0.15
+			max_organisation = 5
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2000.1.1
+			}
+		}
+	}
+
+	COC_aps_systems = {
+
+		path = {
+			leads_to_tech = COC_4th_gen_mbt
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4.0
+		start_year = 2010
+
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = @COC_2010 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @COC_2010 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 2008.1.1
+		}
+
+		# Trophy/Arena Active Protection Systems — intercept incoming rounds
+		medium_armor = {
+			defense = 0.20
+			armor_value = 0.20
+			max_organisation = 5
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2008.1.1
+			}
+		}
+	}
+
+	COC_4th_gen_mbt = {
+
+		research_cost = 4.5
+		start_year = 2020
+
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = @COC_2020 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @COC_2020 }
+		}
+
+		categories = {
+			armor
+		}
+
+		available = {
+			date > 2018.1.1
+		}
+
+		# Armata/M1A3/Leopard 3 concepts — unmanned turret, AI crew assistance
+		medium_armor = {
+			hard_attack = 0.15
+			defense = 0.15
+			breakthrough = 0.12
+			armor_value = 0.10
+			max_organisation = 5
+		}
+		recon_factor = 0.05
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 2018.1.1
+			}
+		}
+	}
+}
