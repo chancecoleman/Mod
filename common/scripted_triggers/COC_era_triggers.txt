@@ -1,0 +1,101 @@
+# Century of Conflict: Era Detection Scripted Triggers
+# These triggers are the central gating system for all era-specific content.
+# Use them in available = {}, visible = {}, and trigger = {} blocks throughout the mod.
+#
+# Usage example in a focus tree:
+#   available = { COC_is_coldwar_era = yes }
+#
+# Usage example in an event trigger:
+#   trigger = { COC_is_coldwar_era = yes  date > 1962.10.16 }
+
+# ─────────────────────────────────────────────
+#  PRIMARY ERA TRIGGERS
+# ─────────────────────────────────────────────
+
+# World War II Era: 1936 – 1955
+COC_is_ww2_era = {
+	date < 1956.1.1
+}
+
+# Cold War Era: 1956 – 1999
+COC_is_coldwar_era = {
+	date > 1956.1.1
+	date < 2000.1.1
+}
+
+# Modern Era: 2000 – present
+COC_is_modern_era = {
+	date > 2000.1.1
+}
+
+# ─────────────────────────────────────────────
+#  COLD WAR SUB-ERA TRIGGERS
+# ─────────────────────────────────────────────
+
+# Early Cold War: 1956 – 1974
+# Korean War aftermath, Cuban Missile Crisis, Vietnam escalation
+COC_is_early_coldwar = {
+	COC_is_coldwar_era = yes
+	date < 1975.1.1
+}
+
+# Late Cold War: 1975 – 1999
+# Détente, Reagan era, Afghanistan, Soviet collapse
+COC_is_late_coldwar = {
+	COC_is_coldwar_era = yes
+	date > 1975.1.1
+}
+
+# Post-Soviet transition window: 1991 – 1999
+COC_is_post_soviet_era = {
+	date > 1991.12.25
+	date < 2000.1.1
+}
+
+# ─────────────────────────────────────────────
+#  NUCLEAR / SUPERPOWER TRIGGERS
+# ─────────────────────────────────────────────
+
+# Country has achieved nuclear capability (set via events/decisions)
+COC_is_nuclear_power = {
+	has_country_flag = COC_nuclear_capable
+}
+
+# Country is a confirmed nuclear superpower (USA or USSR/Russia)
+COC_is_superpower = {
+	OR = {
+		tag = USA
+		tag = SOV
+		# China gains superpower status in the Late Cold War
+		AND = {
+			tag = CHI
+			COC_is_late_coldwar = yes
+		}
+	}
+}
+
+# MAD doctrine is active globally (both superpowers nuclear-capable)
+COC_is_mad_active = {
+	has_global_flag = COC_mad_doctrine_active
+}
+
+# ─────────────────────────────────────────────
+#  GEOPOLITICAL STATE TRIGGERS
+# ─────────────────────────────────────────────
+
+# Cold War has formally started (set by coldwar_transition events)
+COC_coldwar_has_started = {
+	has_global_flag = COC_coldwar_started
+}
+
+# USSR has collapsed (set by coldwar_ussr_collapse events)
+COC_ussr_has_collapsed = {
+	has_global_flag = COC_ussr_collapsed
+}
+
+# Decolonization wave is active (roughly 1956–1975)
+COC_decolonization_active = {
+	COC_is_coldwar_era = yes
+	date < 1976.1.1
+	NOT = { has_global_flag = COC_decolonization_complete }
+}

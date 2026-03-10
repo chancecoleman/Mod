@@ -1,0 +1,50 @@
+# Century of Conflict: Cold War Scripted Effects
+# Reusable effect blocks for common Cold War operations.
+# Call these with: custom_effect_tooltip / scripted_effect = { ... }
+
+# Sets a country as a nuclear power and updates global MAD status
+COC_set_nuclear_capable = {
+	set_country_flag = COC_nuclear_capable
+	# Check if MAD conditions are now met
+	if = {
+		limit = {
+			any_country = {
+				NOT = { tag = ROOT }
+				COC_is_superpower = yes
+				has_country_flag = COC_nuclear_capable
+			}
+			COC_is_superpower = yes
+		}
+		set_global_flag = COC_mad_doctrine_active
+	}
+}
+
+# Begins a Cold War proxy conflict in a target country
+# Call from: ROOT = the intervening superpower, PREV = target country
+COC_start_proxy_conflict = {
+	PREV = {
+		set_country_flag = COC_proxy_conflict_active
+		add_stability = -0.05
+	}
+	ROOT = {
+		add_political_power = -25
+		set_country_flag = COC_intervening_in_proxy
+	}
+}
+
+# Ends an active proxy conflict
+COC_end_proxy_conflict = {
+	clr_country_flag = COC_proxy_conflict_active
+	clr_country_flag = COC_intervening_in_proxy
+}
+
+# Grants independence to a colonial territory (placeholder — expand in Phase 2d)
+# SCOPE: the colonial power; THIS: the territory being freed
+COC_grant_independence_effect = {
+	ROOT = {
+		remove_ideas = COC_colonial_empire
+		add_ideas = COC_post_colonial_power
+		add_stability = 0.05
+	}
+	# TODO Phase 2d: add release_country and diplomatic effects here
+}

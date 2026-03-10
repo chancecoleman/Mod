@@ -1,0 +1,124 @@
+# Century of Conflict: Cold War Nuclear Technology Tree
+# Progression from fission to thermonuclear weapons and delivery systems.
+# TODO Phase 2a: Flesh out full tech tree with bonuses and GFX sprites.
+
+technologies = {
+
+	COC_fission_weapons = {
+		# Atomic bomb — fission-based
+		path = {
+			leads_to_tech = COC_thermonuclear_weapons
+			research_cost_coeff = 1.0
+		}
+		path = {
+			leads_to_tech = COC_tactical_nuclear_weapons
+			research_cost_coeff = 1.0
+		}
+
+		research_cost = 3.0
+		start_year = 1945
+		folder = {
+			name = COC_nuclear_folder
+			position = { x = 0 y = 0 }
+		}
+
+		categories = {
+			COC_nuclear_tech
+		}
+
+		nuclear_production_factor = 0.10
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 2
+				COC_is_superpower = yes
+			}
+		}
+	}
+
+	COC_thermonuclear_weapons = {
+		# Hydrogen bomb — fusion-based, orders of magnitude more powerful
+		dependencies = {
+			COC_fission_weapons = 1
+		}
+
+		path = {
+			leads_to_tech = COC_mirv_warheads
+			research_cost_coeff = 1.0
+		}
+
+		research_cost = 4.0
+		start_year = 1952
+		folder = {
+			name = COC_nuclear_folder
+			position = { x = 0 y = 2 }
+		}
+
+		categories = {
+			COC_nuclear_tech
+		}
+
+		nuclear_production_factor = 0.25
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 2
+				COC_is_superpower = yes
+			}
+		}
+	}
+
+	COC_tactical_nuclear_weapons = {
+		# Battlefield nuclear weapons — smaller yield, used tactically
+		dependencies = {
+			COC_fission_weapons = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1954
+		folder = {
+			name = COC_nuclear_folder
+			position = { x = 2 y = 1 }
+		}
+
+		categories = {
+			COC_nuclear_tech
+		}
+
+		# TODO: Add modifier for battlefield nuclear doctrine bonus
+
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	COC_mirv_warheads = {
+		# Multiple Independently targetable Reentry Vehicles
+		dependencies = {
+			COC_thermonuclear_weapons = 1
+		}
+
+		research_cost = 5.0
+		start_year = 1970
+		folder = {
+			name = COC_nuclear_folder
+			position = { x = 0 y = 4 }
+		}
+
+		categories = {
+			COC_nuclear_tech
+		}
+
+		nuclear_production_factor = 0.15
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+		}
+	}
+}

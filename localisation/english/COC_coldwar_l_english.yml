@@ -1,0 +1,217 @@
+l_english:
+ # ─── Cold War Transition Events ──────────────────────────────────────────────
+ coldwar_transition.1.t: "The Cold War Begins"
+ coldwar_transition.1.d: "The world has fundamentally changed. The wartime alliance between the Western powers and the Soviet Union has collapsed into an ideological and geopolitical struggle that will define the coming decades. Both blocs possess nuclear weapons. Every corner of the globe becomes a potential battleground."
+ coldwar_transition.1.a: "A new age of conflict has begun."
+
+ coldwar_transition.2.t: "The Iron Curtain Falls"
+ coldwar_transition.2.d: "Europe is divided. The Iron Curtain stretches from the Baltic to the Adriatic, separating the democratic West from the communist East. Berlin, deep within Soviet-occupied territory, is a flashpoint that could ignite a third world war."
+ coldwar_transition.2.a: "The wall will not stand forever."
+
+ # ─── Proxy War Events ────────────────────────────────────────────────────────
+ coldwar_proxy.1.t: "Escalation in Vietnam"
+ coldwar_proxy.1.d: "An incident in the Gulf of Tonkin has given the president a pretext for direct military intervention in Vietnam. North Vietnam, backed by the Soviet Union and China, threatens to unify the country under communist rule. Will America commit to defending South Vietnam?"
+ coldwar_proxy.1.a: "Authorize military escalation in Vietnam."
+ coldwar_proxy.1.b: "Avoid direct military involvement."
+
+ coldwar_proxy.2.t: "The Angolan Civil War"
+ coldwar_proxy.2.d: "Angola has gained independence from Portugal, but three rival factions now fight for control. The MPLA has Soviet and Cuban support; UNITA and the FNLA receive backing from the United States and South Africa. Angola is becoming the latest proxy battleground of the Cold War."
+ coldwar_proxy.2.a: "Provide covert support to our Angolan allies."
+ coldwar_proxy.2.b: "Stay out of the Angolan conflict."
+
+ coldwar_proxy.3.t: "Invasion of Afghanistan"
+ coldwar_proxy.3.d: "The communist government in Kabul is losing control. Mujahideen fighters, backed by Pakistan, China, and the United States, are waging a devastating insurgency. Soviet military planners recommend direct intervention to save the Afghan revolution."
+ coldwar_proxy.3.a: "Order Soviet forces into Afghanistan."
+ coldwar_proxy.3.b: "Do not intervene directly in Afghanistan."
+
+ # ─── Nuclear Arms Race Events ────────────────────────────────────────────────
+ coldwar_nuclear_arms_race.1.t: "The Arms Race Intensifies"
+ coldwar_nuclear_arms_race.1.d: "The intelligence community reports that our rival's nuclear arsenal is expanding rapidly. Our military advisors urge a response to close the gap and maintain deterrence."
+ coldwar_nuclear_arms_race.1.a: "Accelerate our nuclear weapons program."
+ coldwar_nuclear_arms_race.1.b: "Maintain our current nuclear posture."
+
+ coldwar_nuclear_arms_race.2.t: "Pressure for a Test Ban Treaty"
+ coldwar_nuclear_arms_race.2.d: "International pressure is mounting for a comprehensive ban on nuclear weapons testing. Scientists warn of radioactive fallout affecting populations worldwide. Signing would slow weapons development but improve our international standing."
+ coldwar_nuclear_arms_race.2.a: "Sign the nuclear test ban treaty."
+ coldwar_nuclear_arms_race.2.b: "Continue nuclear testing programs."
+
+ coldwar_nuclear_arms_race.3.t: "A Moment of Terrifying Clarity"
+ coldwar_nuclear_arms_race.3.d: "A technical malfunction in our early warning systems briefly indicated an incoming nuclear strike. For twenty-three agonizing minutes, military commanders prepared to recommend retaliation. Then the error was discovered. The world came closer to nuclear war than anyone outside this room will ever know."
+ coldwar_nuclear_arms_race.3.a: "The systems held. This time."
+
+ coldwar_nuclear_arms_race.4.t: "The Cuban Missile Crisis"
+ coldwar_nuclear_arms_race.4.d: "American reconnaissance aircraft have photographed Soviet missile sites under construction in Cuba. Offensive nuclear missiles, capable of striking every major American city, are being deployed ninety miles from Florida. This is the most dangerous moment in the history of the Cold War."
+ coldwar_nuclear_arms_race.4.a: "Impose a naval blockade on Cuba."
+ coldwar_nuclear_arms_race.4.b: "Withdraw the missiles from Cuba to ease tensions."
+
+ # ─── Decolonization Events ───────────────────────────────────────────────────
+ coldwar_decolonization.1.t: "The Independence Movement Grows"
+ coldwar_decolonization.1.d: "Nationalist movements in our colonial territories are growing increasingly bold. Inspired by independence movements elsewhere in the world, local leaders are demanding self-rule. The old order is crumbling — the question is how we respond."
+ coldwar_decolonization.1.a: "Grant independence on negotiated terms."
+ coldwar_decolonization.1.b: "Suppress the independence movement by force."
+
+ coldwar_decolonization.2.t: "The Suez Crisis"
+ coldwar_decolonization.2.d: "Egyptian President Nasser has nationalized the Suez Canal, threatening our vital shipping route to Asia. Military options are on the table — but both the United States and Soviet Union have warned against intervention. The age of empire may be ending, but surrender here would invite further challenges."
+ coldwar_decolonization.2.a: "Intervene militarily to retake the canal."
+ coldwar_decolonization.2.b: "Accept the nationalization and seek compensation."
+
+ coldwar_decolonization.3.t: "The Year of Africa"
+ coldwar_decolonization.3.d: "Seventeen African nations have achieved independence this year. The wave of decolonization is accelerating. Our colonial empire, which once spanned continents, is rapidly dissolving. The question is no longer whether we will lose our colonies, but how."
+ coldwar_decolonization.3.a: "The age of empire is coming to an end."
+
+ # ─── Oil Crisis Events ───────────────────────────────────────────────────────
+ coldwar_oil.1.t: "The OPEC Oil Embargo"
+ coldwar_oil.1.d: "Arab members of OPEC have announced an oil embargo against nations that supported Israel during the Yom Kippur War. Oil prices have quadrupled overnight. Long lines are forming at gas stations. The economy is reeling from a resource we took for granted."
+ coldwar_oil.1.a: "Absorb the economic shock and diversify energy sources."
+ coldwar_oil.1.b: "Launch a crash program to achieve energy independence."
+
+ coldwar_oil.2.t: "The Iranian Revolution Oil Shock"
+ coldwar_oil.2.d: "The Shah of Iran has fled. Islamic revolutionaries have seized power in Tehran. Iranian oil exports — which supply a significant portion of global demand — have halted. Oil prices are spiraling upward, threatening to trigger a global recession."
+ coldwar_oil.2.a: "Prepare for prolonged economic disruption."
+
+ # ─── USSR Collapse Events ────────────────────────────────────────────────────
+ coldwar_ussr_collapse.1.t: "Glasnost and Perestroika"
+ coldwar_ussr_collapse.1.d: "The new General Secretary has announced sweeping reforms. Glasnost — openness — will allow greater freedom of speech and press. Perestroika — restructuring — will reform the Soviet economic system. The party conservatives are alarmed; reformers are cautiously optimistic."
+ coldwar_ussr_collapse.1.a: "Embrace reform to save the Soviet system."
+ coldwar_ussr_collapse.1.b: "Resist liberalization to preserve party control."
+
+ coldwar_ussr_collapse.2.t: "The August Coup"
+ coldwar_ussr_collapse.2.d: "Hard-line communist officials have attempted a coup against the reform government. The coup plotters have placed the General Secretary under house arrest and declared a state of emergency. But the plotters are hesitant and disorganized — and the Russian people are taking to the streets."
+ coldwar_ussr_collapse.2.a: "The coup has collapsed. The future is uncertain."
+
+ coldwar_ussr_collapse.3.t: "The End of the Soviet Union"
+ coldwar_ussr_collapse.3.d: "It is over. The leaders of Russia, Ukraine, and Belarus have signed the Belavezha Accords, declaring the Soviet Union dissolved and establishing the Commonwealth of Independent States. On Christmas Day 1991, Mikhail Gorbachev resigns. The Soviet flag is lowered over the Kremlin for the last time. The Cold War is over."
+ coldwar_ussr_collapse.3.a: "The Soviet Union is no more. Russia must find a new path."
+
+ coldwar_ussr_collapse.4.t: "The Soviet Union Has Dissolved"
+ coldwar_ussr_collapse.4.d: "The world watches in disbelief as the Soviet flag is lowered over the Kremlin for the last time. What began in 1917 with a revolution has ended not with a bang but with the stroke of a pen. Fifteen nations have emerged where one stood before. The Cold War, which defined global politics for nearly half a century, is over."
+ coldwar_ussr_collapse.4.a: "A new world order emerges from the ruins of the Soviet empire."
+
+ # ─── Modern Era Transition Events ───────────────────────────────────────────
+ modern_transition.1.t: "The New Millennium"
+ modern_transition.1.d: "A new century has dawned. The Cold War is a memory. The United States stands as the world's sole superpower, but the unipolar moment may be brief. Globalization is reshaping economies and societies. New threats — terrorism, rogue states, climate change, and rising powers — will define the decades ahead."
+ modern_transition.1.a: "A new century begins."
+
+ # ─── Decision Names & Descriptions ──────────────────────────────────────────
+ COC_proxy_war_category: "Proxy War Operations"
+
+ COC_fund_insurgency: "Fund Insurgency"
+ COC_fund_insurgency_desc: "Provide covert funding and material support to insurgent groups in a rival's sphere of influence."
+ COC_fund_insurgency_tooltip: "Provides funding to insurgent groups opposing our rivals."
+
+ COC_send_military_advisors: "Deploy Military Advisors"
+ COC_send_military_advisors_desc: "Send military advisors to assist allied forces in a proxy conflict."
+ COC_advisors_tooltip: "Military advisors improve the combat effectiveness of our proxies."
+
+ COC_establish_proxy_state: "Establish Proxy State"
+ COC_establish_proxy_state_desc: "Work to establish a client state firmly within our sphere of influence."
+ COC_proxy_state_tooltip: "Creates a new client state aligned with our interests."
+
+ COC_nuclear_deterrence_category: "Nuclear Deterrence"
+
+ COC_adopt_mad_doctrine: "Adopt MAD Doctrine"
+ COC_adopt_mad_doctrine_desc: "Formalize a doctrine of Mutually Assured Destruction — guaranteeing nuclear retaliation against any first strike."
+
+ COC_increase_nuclear_readiness: "Raise Nuclear Readiness"
+ COC_increase_nuclear_readiness_desc: "Place nuclear forces on higher alert — DEFCON 2."
+
+ COC_pursue_arms_reduction: "Pursue Arms Reduction Treaty"
+ COC_pursue_arms_reduction_desc: "Negotiate strategic arms reduction with the rival superpower."
+
+ COC_decolonization_category: "Decolonization"
+
+ COC_grant_independence_peacefully: "Grant Independence"
+ COC_grant_independence_peacefully_desc: "Grant independence to colonial territories on negotiated terms, maintaining friendly relations."
+
+ COC_maintain_colonial_control: "Maintain Colonial Control"
+ COC_maintain_colonial_control_desc: "Suppress independence movements and maintain control over colonial territories."
+ COC_independence_granted_tooltip: "Colonial territories gain independence."
+
+ COC_support_independence_movement: "Support Independence Movement"
+ COC_support_independence_movement_desc: "Covertly support an independence movement in a rival's colonial territory."
+ COC_support_independence_tooltip: "Provides support to colonial independence movements."
+
+ COC_economic_blocs_category: "Economic Blocs"
+
+ COC_join_western_economic_community: "Join Western Economic Community"
+ COC_join_western_economic_community_desc: "Formally integrate into the Western economic sphere, benefiting from US-led trade networks."
+
+ COC_join_eastern_economic_bloc: "Join Eastern Economic Bloc"
+ COC_join_eastern_economic_bloc_desc: "Formally integrate into the Soviet-led economic sphere."
+
+ COC_join_non_aligned_movement: "Join Non-Aligned Movement"
+ COC_join_non_aligned_movement_desc: "Join the movement of nations that refuse alignment with either superpower bloc."
+
+ COC_impose_trade_sanctions: "Impose Trade Sanctions"
+ COC_impose_trade_sanctions_desc: "Impose economic sanctions on a rival nation to pressure their behavior."
+ COC_sanctions_tooltip: "Trade sanctions reduce the target nation's economic output."
+
+ # ─── Idea Names & Descriptions ──────────────────────────────────────────────
+ COC_mad_doctrine: "MAD Doctrine"
+ COC_mad_doctrine_desc: "Mutually Assured Destruction — the doctrine that any nuclear attack will be met with devastating retaliation, making nuclear war unwinnable."
+
+ COC_nuclear_expansion_push: "Nuclear Expansion Program"
+ COC_nuclear_expansion_push_desc: "A crash program to rapidly expand nuclear weapons production."
+
+ COC_test_ban_signatory: "Nuclear Test Ban Signatory"
+ COC_test_ban_signatory_desc: "Signatory of the nuclear test ban treaty, improving international standing."
+
+ COC_arms_reduction_signatory: "Strategic Arms Reduction"
+ COC_arms_reduction_signatory_desc: "Signatory of a strategic arms reduction treaty."
+
+ COC_western_economic_bloc: "Western Economic Community"
+ COC_western_economic_bloc_desc: "Full integration into the US-led Western economic sphere."
+
+ COC_eastern_economic_bloc: "Eastern Economic Bloc"
+ COC_eastern_economic_bloc_desc: "Full integration into the Soviet-led economic sphere."
+
+ COC_non_aligned_movement: "Non-Aligned Movement"
+ COC_non_aligned_movement_desc: "Member of the Non-Aligned Movement — refusing alignment with either superpower bloc."
+
+ COC_oil_crisis_1973: "1973 Oil Crisis"
+ COC_oil_crisis_1973_desc: "The OPEC oil embargo has sent energy prices soaring and is causing severe economic disruption."
+
+ COC_oil_crisis_1979: "1979 Oil Shock"
+ COC_oil_crisis_1979_desc: "The Iranian Revolution has disrupted global oil supplies, sending prices to new highs."
+
+ COC_energy_independence_push: "Energy Independence Program"
+ COC_energy_independence_push_desc: "A long-term program to reduce dependence on foreign oil through domestic production and alternative energy."
+
+ COC_colonial_empire: "Colonial Empire"
+ COC_colonial_empire_desc: "An extensive colonial empire that provides resources and prestige but faces growing independence movements."
+
+ COC_post_colonial_power: "Post-Colonial Power"
+ COC_post_colonial_power_desc: "A former colonial power that has peacefully granted independence, maintaining friendly relations with former colonies."
+
+ COC_colonial_suppression: "Colonial Suppression"
+ COC_colonial_suppression_desc: "Attempting to suppress independence movements by force — costly in both lives and international standing."
+
+ COC_decolonization_goodwill: "Decolonization Goodwill"
+ COC_decolonization_goodwill_desc: "International goodwill earned by peacefully granting independence to colonial territories."
+
+ COC_post_soviet_transition: "Post-Soviet Transition"
+ COC_post_soviet_transition_desc: "A nation undergoing the difficult transition from Soviet-era planning to a market economy."
+
+ COC_military_advisors_deployed: "Military Advisors Deployed"
+ COC_military_advisors_deployed_desc: "Military advisors are assisting allied forces in proxy conflicts."
+
+ # ─── Technology Names ────────────────────────────────────────────────────────
+ COC_fission_weapons: "Atomic Weapons"
+ COC_thermonuclear_weapons: "Thermonuclear Weapons"
+ COC_tactical_nuclear_weapons: "Tactical Nuclear Weapons"
+ COC_mirv_warheads: "MIRV Warheads"
+
+ COC_ballistic_missiles_early: "Early Ballistic Missiles"
+ COC_irbm: "Intermediate-Range Ballistic Missiles"
+ COC_icbm: "Intercontinental Ballistic Missiles"
+ COC_slbm: "Submarine-Launched Ballistic Missiles"
+
+ COC_early_computing: "Early Computing"
+ COC_transistor_revolution: "Transistor Revolution"
+ COC_integrated_circuits: "Integrated Circuits"
+ COC_digital_communications: "Digital Communications"
+
+ # ─── Technology Folder Names ─────────────────────────────────────────────────
+ COC_nuclear_folder: "Nuclear Weapons"
+ COC_missile_folder: "Ballistic Missiles"
+ COC_electronics_folder: "Electronics & Computing"

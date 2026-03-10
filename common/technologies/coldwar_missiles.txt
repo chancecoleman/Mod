@@ -1,0 +1,117 @@
+# Century of Conflict: Cold War Missile Technology Tree
+# Ballistic missile progression — from early V-2 derivatives to ICBMs and SLBMs.
+# TODO Phase 2a: Flesh out full tree with range/payload modifiers and GFX.
+
+technologies = {
+
+	COC_ballistic_missiles_early = {
+		# Early ballistic missiles — short range, limited accuracy (V-2 era)
+		path = {
+			leads_to_tech = COC_irbm
+			research_cost_coeff = 1.0
+		}
+
+		research_cost = 2.5
+		start_year = 1950
+		folder = {
+			name = COC_missile_folder
+			position = { x = 0 y = 0 }
+		}
+
+		categories = {
+			COC_missile_tech
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 2
+				COC_is_superpower = yes
+			}
+		}
+	}
+
+	COC_irbm = {
+		# Intermediate-Range Ballistic Missiles (1000-3500km)
+		dependencies = {
+			COC_ballistic_missiles_early = 1
+		}
+		path = {
+			leads_to_tech = COC_icbm
+			research_cost_coeff = 1.0
+		}
+		path = {
+			leads_to_tech = COC_slbm
+			research_cost_coeff = 1.0
+		}
+
+		research_cost = 3.5
+		start_year = 1957
+		folder = {
+			name = COC_missile_folder
+			position = { x = 0 y = 2 }
+		}
+
+		categories = {
+			COC_missile_tech
+		}
+
+		ai_will_do = {
+			factor = 8
+		}
+	}
+
+	COC_icbm = {
+		# Intercontinental Ballistic Missiles (5500km+) — the nuclear triad land leg
+		dependencies = {
+			COC_irbm = 1
+		}
+
+		research_cost = 5.0
+		start_year = 1962
+		folder = {
+			name = COC_missile_folder
+			position = { x = 0 y = 4 }
+		}
+
+		categories = {
+			COC_missile_tech
+		}
+
+		# TODO: ICBM modifier — enables nuclear strikes on any territory
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+		}
+	}
+
+	COC_slbm = {
+		# Submarine-Launched Ballistic Missiles — the nuclear triad sea leg
+		dependencies = {
+			COC_irbm = 1
+		}
+
+		research_cost = 5.5
+		start_year = 1960
+		folder = {
+			name = COC_missile_folder
+			position = { x = 2 y = 3 }
+		}
+
+		categories = {
+			COC_missile_tech
+		}
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+		}
+	}
+}

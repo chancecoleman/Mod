@@ -1,0 +1,94 @@
+# Century of Conflict: Decolonization Events
+# Covers the wave of African and Asian independence movements (1956–1975).
+# Colonial powers face mounting pressure; new nations emerge.
+
+add_namespace = coldwar_decolonization
+
+# ─────────────────────────────────────────────
+#  Event 1: Independence Movement Rising
+#  A colonial territory's independence movement gains momentum.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_decolonization.1
+	title = coldwar_decolonization.1.t
+	desc = coldwar_decolonization.1.d
+	picture = GFX_report_event_generic_army_1   # placeholder
+
+	is_triggered_only = yes
+
+	option = {
+		name = coldwar_decolonization.1.a   # "Grant independence peacefully"
+		add_political_power = 25
+		add_stability = 0.05
+		add_ideas = COC_decolonization_goodwill
+	}
+	option = {
+		name = coldwar_decolonization.1.b   # "Suppress the movement"
+		add_political_power = -50
+		add_stability = -0.10
+		add_war_support = 0.05
+		add_ideas = COC_colonial_suppression
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Event 2: Suez Crisis (1956)
+#  Egypt nationalizes the Suez Canal — flash point for decolonization.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_decolonization.2
+	title = coldwar_decolonization.2.t
+	desc = coldwar_decolonization.2.d
+	picture = GFX_report_event_generic_factory   # placeholder
+
+	trigger = {
+		OR = { tag = ENG  tag = FRA }
+		date > 1956.7.26   # Suez nationalization
+		date < 1956.12.1
+		NOT = { has_global_flag = COC_suez_crisis_fired }
+	}
+
+	mean_time_to_happen = { days = 14 }
+
+	option = {
+		name = coldwar_decolonization.2.a   # "Intervene militarily"
+		set_global_flag = COC_suez_crisis_fired
+		add_war_support = 0.10
+		add_stability = -0.15
+		add_political_power = -50
+	}
+	option = {
+		name = coldwar_decolonization.2.b   # "Accept the nationalization"
+		set_global_flag = COC_suez_crisis_fired
+		add_stability = 0.05
+		add_political_power = -25
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Event 3: Year of Africa (1960)
+#  17 African nations gain independence in a single year.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_decolonization.3
+	title = coldwar_decolonization.3.t
+	desc = coldwar_decolonization.3.d
+	picture = GFX_report_event_usa_generic_3   # placeholder
+
+	trigger = {
+		OR = { tag = ENG  tag = FRA  tag = BEL }
+		date > 1960.1.1
+		date < 1961.1.1
+		NOT = { has_country_flag = COC_year_of_africa_fired }
+	}
+
+	mean_time_to_happen = { days = 30 }
+
+	option = {
+		name = coldwar_decolonization.3.a   # "The age of empire is ending."
+		set_country_flag = COC_year_of_africa_fired
+		add_stability = -0.08
+		add_political_power = -25
+		custom_effect_tooltip = COC_africa_independence_wave_tooltip
+	}
+}

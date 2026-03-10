@@ -1,0 +1,51 @@
+# Century of Conflict: Cold War Transition Events
+# Fires around 1956 to signal the start of the Cold War era.
+# Triggered by on_actions/00_COC_on_actions.txt
+
+add_namespace = coldwar_transition
+
+# ─────────────────────────────────────────────
+#  Event 1: The Cold War Begins
+#  Player notification that the Cold War era has started.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_transition.1
+	title = coldwar_transition.1.t
+	desc = coldwar_transition.1.d
+	picture = GFX_report_event_usa_generic_3   # placeholder GFX
+
+	is_triggered_only = yes
+
+	option = {
+		name = coldwar_transition.1.a   # "The world has changed."
+		add_political_power = 25
+		custom_effect_tooltip = COC_coldwar_transition_tooltip
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Event 2: Berlin Divided
+#  The Iron Curtain divides Europe — flavor event.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_transition.2
+	title = coldwar_transition.2.t
+	desc = coldwar_transition.2.d
+	picture = GFX_report_event_generic_factory   # placeholder GFX
+
+	trigger = {
+		tag = GER
+		COC_coldwar_has_started = yes
+		date > 1956.1.1
+		NOT = { has_country_flag = COC_berlin_division_event_fired }
+	}
+
+	mean_time_to_happen = {
+		days = 60
+	}
+
+	option = {
+		name = coldwar_transition.2.a   # "The wall will not stand forever."
+		set_country_flag = COC_berlin_division_event_fired
+	}
+}

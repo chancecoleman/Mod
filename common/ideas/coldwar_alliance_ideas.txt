@@ -1,0 +1,76 @@
+# Century of Conflict: Cold War Alliance & Economic Bloc Ideas
+
+ideas = {
+	country = {
+
+		# ─── Economic Bloc Memberships ───────────────────────────────
+
+		COC_western_economic_bloc = {
+			picture = generic_industry
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.05
+				trade_opinion_factor = 0.20
+			}
+		}
+
+		COC_eastern_economic_bloc = {
+			picture = generic_industry
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.03
+				trade_opinion_factor = 0.10
+			}
+		}
+
+		COC_non_aligned_movement = {
+			picture = generic_political_actions
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = 0.03
+				trade_opinion_factor = 0.05
+			}
+		}
+
+		# ─── Post-Soviet Transition ──────────────────────────────────
+
+		COC_post_soviet_transition = {
+			picture = generic_political_actions
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.10
+				political_power_gain = -0.10
+				consumer_goods_factor = 0.10
+			}
+		}
+
+		# ─── Military Deployments ────────────────────────────────────
+
+		COC_military_advisors_deployed = {
+			picture = generic_army_support
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				send_volunteers_tension = -0.30
+				political_power_gain = -0.05
+			}
+		}
+	}
+}

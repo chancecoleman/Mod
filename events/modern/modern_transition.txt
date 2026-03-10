@@ -1,0 +1,23 @@
+# Century of Conflict: Modern Era Transition Events
+# Fires around 2000 to signal the start of the Modern era.
+
+add_namespace = modern_transition
+
+# ─────────────────────────────────────────────
+#  Event 1: The New Millennium
+#  Player notification that the Modern era has begun.
+# ─────────────────────────────────────────────
+country_event = {
+	id = modern_transition.1
+	title = modern_transition.1.t
+	desc = modern_transition.1.d
+	picture = GFX_report_event_usa_generic_3   # placeholder
+
+	is_triggered_only = yes
+
+	option = {
+		name = modern_transition.1.a   # "A new century begins."
+		add_political_power = 25
+		custom_effect_tooltip = COC_modern_transition_tooltip
+	}
+}

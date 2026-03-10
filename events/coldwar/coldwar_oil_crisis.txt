@@ -1,0 +1,65 @@
+# Century of Conflict: Oil Crisis Events
+# Covers the 1973 OPEC embargo and the 1979 Iranian Revolution oil shock.
+
+add_namespace = coldwar_oil
+
+# ─────────────────────────────────────────────
+#  Event 1: 1973 OPEC Oil Embargo
+#  Arab members of OPEC embargo countries supporting Israel in Yom Kippur War.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_oil.1
+	title = coldwar_oil.1.t
+	desc = coldwar_oil.1.d
+	picture = GFX_report_event_generic_factory   # placeholder
+
+	trigger = {
+		OR = { tag = USA  tag = ENG  tag = FRA  tag = HOL  tag = GER }
+		date > 1973.10.17   # OPEC embargo begins
+		date < 1974.3.1
+		NOT = { has_global_flag = COC_opec_embargo_1973 }
+	}
+
+	mean_time_to_happen = { days = 14 }
+
+	option = {
+		name = coldwar_oil.1.a   # "Absorb the economic shock"
+		set_global_flag = COC_opec_embargo_1973
+		add_stability = -0.10
+		add_ideas = COC_oil_crisis_1973
+	}
+	option = {
+		name = coldwar_oil.1.b   # "Pursue energy independence"
+		set_global_flag = COC_opec_embargo_1973
+		add_stability = -0.05
+		add_political_power = -50
+		add_ideas = COC_energy_independence_push
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Event 2: 1979 Iranian Revolution Oil Shock
+#  Iranian Revolution disrupts global oil supply.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_oil.2
+	title = coldwar_oil.2.t
+	desc = coldwar_oil.2.d
+	picture = GFX_report_event_usa_generic_3   # placeholder
+
+	trigger = {
+		OR = { tag = USA  tag = ENG  tag = FRA  tag = GER  tag = JAP }
+		date > 1979.1.16   # Shah flees Iran
+		date < 1979.6.1
+		NOT = { has_global_flag = COC_iran_revolution_oil_shock }
+	}
+
+	mean_time_to_happen = { days = 21 }
+
+	option = {
+		name = coldwar_oil.2.a   # "Brace for economic disruption"
+		set_global_flag = COC_iran_revolution_oil_shock
+		add_stability = -0.08
+		add_ideas = COC_oil_crisis_1979
+	}
+}

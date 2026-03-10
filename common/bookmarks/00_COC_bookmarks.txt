@@ -1,0 +1,111 @@
+# Century of Conflict: Start Date Bookmarks
+# Three playable start scenarios spanning the full 1936–present timeline.
+# GFX_select_date_* entries reference vanilla bookmark images until custom art is added.
+
+bookmarks = {
+
+	# ─────────────────────────────────────────────
+	#  1936 — The Gathering Storm (WW2 Era)
+	# ─────────────────────────────────────────────
+	bookmark = {
+		name = "COC_WW2_BOOKMARK_NAME"
+		desc = "COC_WW2_BOOKMARK_DESC"
+		date = 1936.1.1.12
+		picture = "GFX_select_date_1936"
+		default_country = "GER"
+		default = yes
+
+		"USA" = {
+			history = "COC_USA_1936_HISTORY"
+			ideology = democratic
+		}
+		"SOV" = {
+			history = "COC_SOV_1936_HISTORY"
+			ideology = communism
+		}
+		"GER" = {
+			history = "COC_GER_1936_HISTORY"
+			ideology = fascism
+		}
+		"ENG" = {
+			history = "COC_ENG_1936_HISTORY"
+			ideology = democratic
+		}
+		"FRA" = {
+			history = "COC_FRA_1936_HISTORY"
+			ideology = democratic
+		}
+		"JAP" = {
+			history = "COC_JAP_1936_HISTORY"
+			ideology = fascism
+		}
+		"ITA" = {
+			history = "COC_ITA_1936_HISTORY"
+			ideology = fascism
+		}
+	}
+
+	# ─────────────────────────────────────────────
+	#  1956 — The Cold War Begins
+	# ─────────────────────────────────────────────
+	bookmark = {
+		name = "COC_COLDWAR_BOOKMARK_NAME"
+		desc = "COC_COLDWAR_BOOKMARK_DESC"
+		date = 1956.1.1.12
+		picture = "GFX_select_date_1936"   # placeholder — replace with custom art
+		default_country = "USA"
+
+		"USA" = {
+			history = "COC_USA_1956_HISTORY"
+			ideology = democratic
+		}
+		"SOV" = {
+			history = "COC_SOV_1956_HISTORY"
+			ideology = communism
+		}
+		"ENG" = {
+			history = "COC_ENG_1956_HISTORY"
+			ideology = democratic
+		}
+		"CHI" = {
+			history = "COC_CHI_1956_HISTORY"
+			ideology = communism
+		}
+		"FRA" = {
+			history = "COC_FRA_1956_HISTORY"
+			ideology = democratic
+		}
+	}
+
+	# ─────────────────────────────────────────────
+	#  2000 — The Modern World
+	# ─────────────────────────────────────────────
+	bookmark = {
+		name = "COC_MODERN_BOOKMARK_NAME"
+		desc = "COC_MODERN_BOOKMARK_DESC"
+		date = 2000.1.1.12
+		picture = "GFX_select_date_1936"   # placeholder — replace with custom art
+		default_country = "USA"
+
+		"USA" = {
+			history = "COC_USA_2000_HISTORY"
+			ideology = democratic
+		}
+		"RUS" = {
+			history = "COC_RUS_2000_HISTORY"
+			ideology = democratic
+		}
+		"CHI" = {
+			history = "COC_CHI_2000_HISTORY"
+			ideology = communism
+		}
+		"GER" = {
+			history = "COC_GER_2000_HISTORY"
+			ideology = democratic
+		}
+		"FRA" = {
+			history = "COC_FRA_2000_HISTORY"
+			ideology = democratic
+		}
+	}
+}

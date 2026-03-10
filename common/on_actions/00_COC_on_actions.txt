@@ -1,0 +1,93 @@
+# Century of Conflict: On Actions Framework
+# Drives era transitions and periodic Cold War mechanics.
+# HOI4 merges all on_actions files, so these additions stack on top of vanilla.
+
+on_actions = {
+
+	# ─────────────────────────────────────────────
+	#  COLD WAR ERA TRANSITION (1956)
+	#  Fires monthly to detect the 1956 threshold and start the Cold War
+	# ─────────────────────────────────────────────
+	on_monthly_pulse_country = {
+		effect = {
+			# Trigger Cold War opening events once, for the player, around 1956
+			if = {
+				limit = {
+					date > 1956.1.1
+					date < 1956.6.1
+					NOT = { has_global_flag = COC_coldwar_started }
+					is_ai = no
+				}
+				set_global_flag = COC_coldwar_started
+				country_event = { id = coldwar_transition.1 days = 3 }
+			}
+
+			# Trigger Modern Era transition once, for the player, around 2000
+			if = {
+				limit = {
+					date > 2000.1.1
+					date < 2000.6.1
+					NOT = { has_global_flag = COC_modern_started }
+					is_ai = no
+				}
+				set_global_flag = COC_modern_started
+				country_event = { id = modern_transition.1 days = 3 }
+			}
+		}
+	}
+
+	# ─────────────────────────────────────────────
+	#  YEARLY PULSE — COLD WAR MECHANICS
+	#  Periodic checks for arms race, proxy wars, etc.
+	# ─────────────────────────────────────────────
+	on_yearly_pulse_country = {
+		effect = {
+			# Nuclear arms race pressure: escalate if gap between superpowers is large
+			if = {
+				limit = {
+					COC_is_coldwar_era = yes
+					COC_is_superpower = yes
+					COC_is_nuclear_power = yes
+					NOT = { has_country_flag = COC_arms_race_event_fired_this_year }
+				}
+				set_country_flag = {
+					flag = COC_arms_race_event_fired_this_year
+					days = 365
+				}
+				random_events = {
+					100 = coldwar_nuclear_arms_race.1   # Arms race escalation
+					50  = coldwar_nuclear_arms_race.2   # Test ban treaty pressure
+					25  = coldwar_nuclear_arms_race.3   # Near-miss incident
+				}
+			}
+
+			# Decolonization pressure: colonial powers lose stability over time
+			if = {
+				limit = {
+					COC_decolonization_active = yes
+					has_idea = COC_colonial_empire
+					is_ai = no
+				}
+				country_event = { id = coldwar_decolonization.1 days = 30 random = 90 }
+			}
+		}
+	}
+
+	# ─────────────────────────────────────────────
+	#  ON COUNTRY TAG CHANGE — POST-SOVIET CLEANUP
+	#  Fires when a country changes tag (e.g., SOV -> RUS after collapse)
+	# ─────────────────────────────────────────────
+	on_release_as_country = {
+		effect = {
+			# New post-Soviet states inherit Cold War neutral standing
+			if = {
+				limit = {
+					COC_ussr_has_collapsed = yes
+					is_in_faction_with = SOV
+				}
+				leave_faction = yes
+				add_ideas = COC_post_soviet_transition
+			}
+		}
+	}
+}

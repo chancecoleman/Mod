@@ -1,0 +1,48 @@
+# macOS system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows system files
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# HOI4 auto-generated / cached files
+*.cache
+*.bin
+*.lock
+/launcher-v2.sqlite
+
+# HOI4 save games (never commit these)
+save games/
+*.hoi4
+
+# Paradox launcher metadata (not mod source)
+.metadata
+
+# Build/test artifacts
+*.log
+/crashes/
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# NOTE on binary graphics/audio:
+# DDS, TGA, BMP, WAV, OGG files can grow large.
+# Options:
+#   1. Track with Git LFS: git lfs track "*.dds"
+#   2. Commit directly (repo grows over time)
+#   3. Keep in the gitignore below (not versioned)
+# Uncomment the lines below to exclude binary assets:
+# *.dds
+# *.tga
+# *.bmp
+# *.wav
+# *.ogg
+# *.mp3

@@ -1,0 +1,100 @@
+# Century of Conflict: Decolonization Decisions
+# Colonial powers face pressure to grant independence; superpowers can support movements.
+
+COC_decolonization_category = {
+
+	COC_grant_independence_peacefully = {
+		icon = generic_democracy
+
+		available = {
+			has_idea = COC_colonial_empire
+			COC_decolonization_active = yes
+		}
+
+		visible = {
+			has_idea = COC_colonial_empire
+			COC_is_coldwar_era = yes
+		}
+
+		cost = 50
+		days_remove = 120
+
+		complete_effect = {
+			remove_ideas = COC_colonial_empire
+			add_ideas = COC_post_colonial_power
+			add_stability = 0.05
+			add_political_power = 25
+			custom_effect_tooltip = COC_independence_granted_tooltip
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 2
+				stability < 0.5
+			}
+		}
+	}
+
+	COC_maintain_colonial_control = {
+		icon = generic_prepare_civil_war
+
+		available = {
+			has_idea = COC_colonial_empire
+			COC_decolonization_active = yes
+		}
+
+		visible = {
+			has_idea = COC_colonial_empire
+			COC_is_coldwar_era = yes
+		}
+
+		cost = 75
+		days_remove = 180
+
+		modifier = {
+			stability_factor = -0.05
+			war_support_factor = 0.05
+		}
+
+		complete_effect = {
+			add_political_power = -50
+			add_stability = -0.08
+			add_ideas = COC_colonial_suppression
+		}
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0
+				stability < 0.4
+			}
+		}
+	}
+
+	COC_support_independence_movement = {
+		icon = generic_political_actions
+
+		available = {
+			COC_is_superpower = yes
+			COC_decolonization_active = yes
+			political_power > 49
+		}
+
+		visible = {
+			COC_is_superpower = yes
+			COC_decolonization_active = yes
+		}
+
+		cost = 50
+
+		complete_effect = {
+			add_political_power = -25
+			custom_effect_tooltip = COC_support_independence_tooltip
+		}
+
+		ai_will_do = {
+			factor = 4
+		}
+	}
+}

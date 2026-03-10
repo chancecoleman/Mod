@@ -1,0 +1,106 @@
+# Century of Conflict: Economic Crisis & Decolonization Ideas
+
+ideas = {
+	country = {
+
+		# ─── Oil Crisis Ideas ────────────────────────────────────────
+
+		COC_oil_crisis_1973 = {
+			picture = generic_industry
+
+			allowed = { always = no }
+			removal_cost = -1
+			days_remove = 730   # ~2 years of disruption
+
+			modifier = {
+				consumer_goods_factor = 0.10
+				industrial_capacity_factory = -0.08
+				stability_factor = -0.05
+			}
+		}
+
+		COC_oil_crisis_1979 = {
+			picture = generic_industry
+
+			allowed = { always = no }
+			removal_cost = -1
+			days_remove = 548   # ~1.5 years
+
+			modifier = {
+				consumer_goods_factor = 0.08
+				industrial_capacity_factory = -0.06
+				stability_factor = -0.04
+			}
+		}
+
+		COC_energy_independence_push = {
+			picture = generic_industry
+
+			allowed = { always = no }
+			removal_cost = -1
+			days_remove = 1825   # 5 years to develop alternatives
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.05
+				consumer_goods_factor = 0.05
+				industrial_capacity_factory = 0.02
+			}
+		}
+
+		# ─── Colonial Empire & Post-Colonial Ideas ───────────────────
+
+		COC_colonial_empire = {
+			picture = generic_political_actions
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				# Colonial empire provides resources but creates political instability
+				stability_factor = -0.03
+				political_power_gain = -0.05
+				consumer_goods_factor = -0.03   # colonies supply raw goods
+			}
+		}
+
+		COC_post_colonial_power = {
+			picture = generic_democracy
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.10
+			}
+		}
+
+		COC_colonial_suppression = {
+			picture = generic_prepare_civil_war
+
+			allowed = { always = no }
+			removal_cost = -1
+			days_remove = 365
+
+			modifier = {
+				stability_factor = -0.10
+				war_support_factor = 0.05
+				political_power_gain = -0.10
+			}
+		}
+
+		COC_decolonization_goodwill = {
+			picture = generic_democracy
+
+			allowed = { always = no }
+			removal_cost = -1
+			days_remove = 730
+
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = 0.03
+				trade_opinion_factor = 0.15
+			}
+		}
+	}
+}

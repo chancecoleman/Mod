@@ -1,0 +1,56 @@
+# Century of Conflict: Nuclear Deterrence Ideas
+
+ideas = {
+	country = {
+
+		COC_mad_doctrine = {
+			picture = generic_prepare_civil_war
+
+			allowed = { always = no }   # Added via effect only
+			removal_cost = -1
+
+			modifier = {
+				nuclear_production_factor = 0.20
+				war_support_factor = 0.05
+				justify_war_goal_time = 0.50   # MAD makes conventional war harder to justify
+			}
+		}
+
+		COC_nuclear_expansion_push = {
+			picture = generic_prepare_civil_war
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				nuclear_production_factor = 0.30
+				stability_factor = -0.05
+			}
+		}
+
+		COC_test_ban_signatory = {
+			picture = generic_democracy
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = 0.03
+			}
+		}
+
+		COC_arms_reduction_signatory = {
+			picture = generic_democracy
+
+			allowed = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				stability_factor = 0.05
+				nuclear_production_factor = -0.10
+			}
+		}
+	}
+}

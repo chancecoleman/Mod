@@ -1,0 +1,107 @@
+# Century of Conflict: Proxy War Events
+# Covers Vietnam, Korea (post-armistice), Angola, Afghanistan and other
+# superpower-backed conflicts of the Cold War era.
+
+add_namespace = coldwar_proxy
+
+# ─────────────────────────────────────────────
+#  Vietnam
+# ─────────────────────────────────────────────
+
+country_event = {
+	id = coldwar_proxy.1
+	title = coldwar_proxy.1.t
+	desc = coldwar_proxy.1.d
+	picture = GFX_report_event_generic_army_1   # placeholder
+
+	trigger = {
+		tag = USA
+		COC_is_coldwar_era = yes
+		date > 1964.8.2   # Gulf of Tonkin incident
+		date < 1965.1.1
+		NOT = { has_country_flag = COC_vietnam_escalation_fired }
+	}
+
+	mean_time_to_happen = { days = 30 }
+
+	option = {
+		name = coldwar_proxy.1.a   # "Authorize intervention in Vietnam"
+		set_country_flag = COC_vietnam_escalation_fired
+		set_country_flag = COC_proxy_vietnam_active
+		add_political_power = -50
+		add_war_support = 0.10
+	}
+	option = {
+		name = coldwar_proxy.1.b   # "Avoid direct involvement"
+		set_country_flag = COC_vietnam_escalation_fired
+		add_political_power = 25
+		add_stability = -0.05
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Angola Civil War
+# ─────────────────────────────────────────────
+
+country_event = {
+	id = coldwar_proxy.2
+	title = coldwar_proxy.2.t
+	desc = coldwar_proxy.2.d
+	picture = GFX_report_event_generic_army_1   # placeholder
+
+	trigger = {
+		OR = { tag = USA  tag = SOV }
+		COC_is_coldwar_era = yes
+		date > 1975.11.11   # Angolan independence
+		date < 1976.6.1
+		NOT = { has_country_flag = COC_angola_proxy_fired }
+	}
+
+	mean_time_to_happen = { days = 60 }
+
+	option = {
+		name = coldwar_proxy.2.a   # "Support our faction in Angola"
+		set_country_flag = COC_angola_proxy_fired
+		set_country_flag = COC_proxy_angola_active
+		add_political_power = -30
+	}
+	option = {
+		name = coldwar_proxy.2.b   # "Stay out of Angola"
+		set_country_flag = COC_angola_proxy_fired
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Soviet-Afghan War
+# ─────────────────────────────────────────────
+
+country_event = {
+	id = coldwar_proxy.3
+	title = coldwar_proxy.3.t
+	desc = coldwar_proxy.3.d
+	picture = GFX_report_event_generic_army_1   # placeholder
+
+	trigger = {
+		tag = SOV
+		COC_is_late_coldwar = yes
+		date > 1979.12.24   # Soviet invasion of Afghanistan
+		date < 1980.3.1
+		NOT = { has_country_flag = COC_afghanistan_invasion_fired }
+	}
+
+	mean_time_to_happen = { days = 14 }
+
+	option = {
+		name = coldwar_proxy.3.a   # "Invade Afghanistan"
+		set_country_flag = COC_afghanistan_invasion_fired
+		set_country_flag = COC_proxy_afghanistan_active
+		add_political_power = -75
+		add_war_support = 0.15
+		add_stability = -0.10
+	}
+	option = {
+		name = coldwar_proxy.3.b   # "Do not intervene"
+		set_country_flag = COC_afghanistan_invasion_fired
+		add_stability = 0.05
+	}
+}

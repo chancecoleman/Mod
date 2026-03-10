@@ -1,0 +1,105 @@
+# Century of Conflict: Cold War Electronics & Computing Technology Tree
+# Covers computing, early telecommunications, and electronic warfare advances.
+# TODO Phase 2a: Flesh out full tree with espionage/command bonuses and GFX.
+
+technologies = {
+
+	COC_early_computing = {
+		# Mainframe computers — early processing for logistics and code-breaking
+		path = {
+			leads_to_tech = COC_transistor_revolution
+			research_cost_coeff = 1.0
+		}
+
+		research_cost = 2.0
+		start_year = 1955
+		folder = {
+			name = COC_electronics_folder
+			position = { x = 0 y = 0 }
+		}
+
+		categories = {
+			COC_electronics_tech
+		}
+
+		ai_will_do = {
+			factor = 8
+		}
+	}
+
+	COC_transistor_revolution = {
+		# Transistor-based electronics — miniaturization, more reliable systems
+		dependencies = {
+			COC_early_computing = 1
+		}
+		path = {
+			leads_to_tech = COC_integrated_circuits
+			research_cost_coeff = 1.0
+		}
+
+		research_cost = 2.5
+		start_year = 1960
+		folder = {
+			name = COC_electronics_folder
+			position = { x = 0 y = 2 }
+		}
+
+		categories = {
+			COC_electronics_tech
+		}
+
+		ai_will_do = {
+			factor = 8
+		}
+	}
+
+	COC_integrated_circuits = {
+		# Integrated circuits — semiconductor revolution, precursor to modern computing
+		dependencies = {
+			COC_transistor_revolution = 1
+		}
+		path = {
+			leads_to_tech = COC_digital_communications
+			research_cost_coeff = 1.0
+		}
+
+		research_cost = 3.0
+		start_year = 1968
+		folder = {
+			name = COC_electronics_folder
+			position = { x = 0 y = 4 }
+		}
+
+		categories = {
+			COC_electronics_tech
+		}
+
+		ai_will_do = {
+			factor = 8
+		}
+	}
+
+	COC_digital_communications = {
+		# Digital communications networks — precursor to the internet
+		dependencies = {
+			COC_integrated_circuits = 1
+		}
+
+		research_cost = 3.5
+		start_year = 1975
+		folder = {
+			name = COC_electronics_folder
+			position = { x = 0 y = 6 }
+		}
+
+		categories = {
+			COC_electronics_tech
+		}
+
+		# TODO: bonus to logistics and command efficiency
+
+		ai_will_do = {
+			factor = 8
+		}
+	}
+}

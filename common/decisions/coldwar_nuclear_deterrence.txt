@@ -1,0 +1,107 @@
+# Century of Conflict: Nuclear Deterrence Decisions
+# MAD doctrine, DEFCON analog, arms control treaties.
+
+COC_nuclear_deterrence_category = {
+
+	COC_adopt_mad_doctrine = {
+		icon = generic_prepare_civil_war
+
+		available = {
+			COC_is_nuclear_power = yes
+			COC_is_superpower = yes
+			NOT = { has_idea = COC_mad_doctrine }
+		}
+
+		visible = {
+			COC_is_coldwar_era = yes
+			COC_is_nuclear_power = yes
+		}
+
+		cost = 75
+		days_remove = 60
+
+		modifier = {
+			nuclear_production_factor = 0.15
+		}
+
+		complete_effect = {
+			add_ideas = COC_mad_doctrine
+			set_country_flag = COC_mad_policy_active
+			# If both superpowers have MAD, set global flag
+			if = {
+				limit = {
+					any_country = {
+						NOT = { tag = ROOT }
+						COC_is_superpower = yes
+						has_country_flag = COC_mad_policy_active
+					}
+				}
+				set_global_flag = COC_mad_doctrine_active
+			}
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 2
+				COC_is_superpower = yes
+			}
+		}
+	}
+
+	COC_increase_nuclear_readiness = {
+		icon = generic_political_actions
+
+		available = {
+			COC_is_nuclear_power = yes
+			has_idea = COC_mad_doctrine
+			NOT = { has_country_flag = COC_defcon_2 }
+		}
+
+		visible = {
+			COC_is_coldwar_era = yes
+			COC_is_nuclear_power = yes
+		}
+
+		cost = 25
+		days_remove = 30
+
+		complete_effect = {
+			set_country_flag = COC_defcon_2
+			add_war_support = 0.05
+			add_stability = -0.03
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	COC_pursue_arms_reduction = {
+		icon = generic_democracy
+
+		available = {
+			COC_is_nuclear_power = yes
+			has_idea = COC_mad_doctrine
+			COC_is_superpower = yes
+		}
+
+		visible = {
+			COC_is_late_coldwar = yes
+			COC_is_nuclear_power = yes
+		}
+
+		cost = 50
+
+		complete_effect = {
+			add_political_power = 25
+			add_stability = 0.05
+			add_ideas = COC_arms_reduction_signatory
+			remove_ideas = COC_nuclear_expansion_push
+		}
+
+		ai_will_do = {
+			factor = 5
+		}
+	}
+}

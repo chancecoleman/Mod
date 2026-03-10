@@ -1,0 +1,108 @@
+# Century of Conflict: Nuclear Arms Race Events
+# Covers the superpower nuclear buildup, test ban treaties, and near-miss incidents.
+# Triggered by on_actions yearly pulse for nuclear superpowers.
+
+add_namespace = coldwar_nuclear_arms_race
+
+# ─────────────────────────────────────────────
+#  Event 1: Arms Race Escalation
+#  Superpowers feel pressure to expand their nuclear arsenal.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_nuclear_arms_race.1
+	title = coldwar_nuclear_arms_race.1.t
+	desc = coldwar_nuclear_arms_race.1.d
+	picture = GFX_report_event_generic_factory   # placeholder
+
+	is_triggered_only = yes
+
+	option = {
+		name = coldwar_nuclear_arms_race.1.a   # "Expand our nuclear program"
+		add_political_power = -50
+		add_ideas = COC_nuclear_expansion_push
+	}
+	option = {
+		name = coldwar_nuclear_arms_race.1.b   # "Maintain current posture"
+		add_stability = 0.02
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Event 2: Test Ban Treaty Pressure
+#  International community pushes for a nuclear test ban.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_nuclear_arms_race.2
+	title = coldwar_nuclear_arms_race.2.t
+	desc = coldwar_nuclear_arms_race.2.d
+	picture = GFX_report_event_usa_generic_3   # placeholder
+
+	is_triggered_only = yes
+
+	option = {
+		name = coldwar_nuclear_arms_race.2.a   # "Sign the treaty"
+		add_political_power = 50
+		add_stability = 0.05
+		add_ideas = COC_test_ban_signatory
+	}
+	option = {
+		name = coldwar_nuclear_arms_race.2.b   # "Refuse to sign"
+		add_political_power = -25
+		add_stability = -0.03
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Event 3: Near-Miss Nuclear Incident
+#  A technical failure or miscommunication almost triggers nuclear war.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_nuclear_arms_race.3
+	title = coldwar_nuclear_arms_race.3.t
+	desc = coldwar_nuclear_arms_race.3.d
+	picture = GFX_report_event_generic_factory   # placeholder
+
+	is_triggered_only = yes
+
+	option = {
+		name = coldwar_nuclear_arms_race.3.a   # "The systems held. This time."
+		add_stability = -0.05
+		add_war_support = -0.03
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Event 4: Cuban Missile Crisis (1962)
+#  The closest the world came to nuclear war.
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_nuclear_arms_race.4
+	title = coldwar_nuclear_arms_race.4.t
+	desc = coldwar_nuclear_arms_race.4.d
+	picture = GFX_report_event_usa_generic_3   # placeholder
+
+	trigger = {
+		OR = { tag = USA  tag = SOV }
+		date > 1962.10.16
+		date < 1962.11.1
+		COC_is_nuclear_power = yes
+		NOT = { has_global_flag = COC_missile_crisis_fired }
+	}
+
+	mean_time_to_happen = { days = 5 }
+
+	option = {
+		name = coldwar_nuclear_arms_race.4.a   # "Stand firm — naval blockade"
+		trigger = { tag = USA }
+		set_global_flag = COC_missile_crisis_fired
+		add_war_support = 0.15
+		add_stability = -0.10
+	}
+	option = {
+		name = coldwar_nuclear_arms_race.4.b   # "Back down — withdraw missiles"
+		trigger = { tag = SOV }
+		set_global_flag = COC_missile_crisis_fired
+		add_political_power = -100
+		add_stability = 0.05
+	}
+}

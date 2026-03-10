@@ -1,0 +1,54 @@
+# Century of Conflict: Decision Categories
+
+COC_proxy_war_category = {
+	icon = generic_democracy
+	allowed = {
+		COC_is_coldwar_era = yes
+	}
+	visible = {
+		COC_is_coldwar_era = yes
+	}
+	priority = {
+		base = 3
+	}
+}
+
+COC_nuclear_deterrence_category = {
+	icon = generic_prepare_civil_war
+	allowed = {
+		COC_is_nuclear_power = yes
+	}
+	visible = {
+		COC_is_nuclear_power = yes
+	}
+	priority = {
+		base = 4
+	}
+}
+
+COC_decolonization_category = {
+	icon = generic_political_actions
+	allowed = {
+		COC_decolonization_active = yes
+	}
+	visible = {
+		COC_decolonization_active = yes
+		has_idea = COC_colonial_empire
+	}
+	priority = {
+		base = 2
+	}
+}
+
+COC_economic_blocs_category = {
+	icon = generic_industry
+	allowed = {
+		COC_is_coldwar_era = yes
+	}
+	visible = {
+		COC_is_coldwar_era = yes
+	}
+	priority = {
+		base = 2
+	}
+}

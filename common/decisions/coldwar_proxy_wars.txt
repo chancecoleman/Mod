@@ -1,0 +1,96 @@
+# Century of Conflict: Proxy War Decisions
+# Superpowers can fund insurgencies and intervene in conflicts indirectly.
+
+COC_proxy_war_category = {
+
+	COC_fund_insurgency = {
+		icon = generic_prepare_civil_war
+
+		available = {
+			COC_is_superpower = yes
+			COC_is_coldwar_era = yes
+			political_power > 49
+		}
+
+		visible = {
+			COC_is_coldwar_era = yes
+			COC_is_superpower = yes
+		}
+
+		cost = 50
+		days_remove = 90
+
+		modifier = {
+			send_volunteers_tension = -0.25
+		}
+
+		complete_effect = {
+			add_political_power = -25
+			custom_effect_tooltip = COC_fund_insurgency_tooltip
+			# TODO Phase 2c: add targeted insurgency effects per target country
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				NOT = { political_power > 100 }
+			}
+		}
+	}
+
+	COC_send_military_advisors = {
+		icon = generic_army_support
+
+		available = {
+			COC_is_superpower = yes
+			COC_is_coldwar_era = yes
+			political_power > 74
+		}
+
+		visible = {
+			COC_is_coldwar_era = yes
+			COC_is_superpower = yes
+		}
+
+		cost = 75
+
+		complete_effect = {
+			add_political_power = -25
+			add_ideas = COC_military_advisors_deployed
+			custom_effect_tooltip = COC_advisors_tooltip
+		}
+
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	COC_establish_proxy_state = {
+		icon = generic_political_actions
+
+		available = {
+			COC_is_superpower = yes
+			COC_is_coldwar_era = yes
+			political_power > 99
+			has_war_support > 0.3
+		}
+
+		visible = {
+			COC_is_coldwar_era = yes
+			COC_is_superpower = yes
+		}
+
+		cost = 100
+		days_remove = 180
+
+		complete_effect = {
+			add_political_power = -50
+			custom_effect_tooltip = COC_proxy_state_tooltip
+		}
+
+		ai_will_do = {
+			factor = 2
+		}
+	}
+}

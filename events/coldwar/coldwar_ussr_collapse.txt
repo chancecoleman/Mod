@@ -1,0 +1,116 @@
+# Century of Conflict: USSR Collapse Event Chain
+# Covers the dissolution of the Soviet Union (1991).
+# Chain: Gorbachev reforms → failed coup → republic declarations → formal dissolution.
+
+add_namespace = coldwar_ussr_collapse
+
+# ─────────────────────────────────────────────
+#  Event 1: Gorbachev's Reforms — Glasnost & Perestroika
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_ussr_collapse.1
+	title = coldwar_ussr_collapse.1.t
+	desc = coldwar_ussr_collapse.1.d
+	picture = GFX_report_event_generic_factory   # placeholder
+
+	trigger = {
+		tag = SOV
+		date > 1985.3.11   # Gorbachev becomes General Secretary
+		date < 1986.1.1
+		NOT = { has_country_flag = COC_gorbachev_reforms_fired }
+	}
+
+	mean_time_to_happen = { days = 60 }
+
+	option = {
+		name = coldwar_ussr_collapse.1.a   # "Embrace reform"
+		set_country_flag = COC_gorbachev_reforms_fired
+		set_country_flag = COC_glasnost_active
+		add_stability = 0.05
+		add_political_power = -25
+	}
+	option = {
+		name = coldwar_ussr_collapse.1.b   # "Resist liberalization"
+		set_country_flag = COC_gorbachev_reforms_fired
+		add_stability = -0.10
+		add_political_power = 25
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Event 2: August Coup Attempt (1991)
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_ussr_collapse.2
+	title = coldwar_ussr_collapse.2.t
+	desc = coldwar_ussr_collapse.2.d
+	picture = GFX_report_event_generic_army_1   # placeholder
+
+	trigger = {
+		tag = SOV
+		has_country_flag = COC_glasnost_active
+		date > 1991.8.19
+		date < 1991.8.23
+		NOT = { has_country_flag = COC_august_coup_fired }
+	}
+
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = coldwar_ussr_collapse.2.a   # "The coup has failed"
+		set_country_flag = COC_august_coup_fired
+		set_country_flag = COC_ussr_collapsing
+		add_stability = -0.20
+		country_event = { id = coldwar_ussr_collapse.3 days = 120 }
+	}
+}
+
+# ─────────────────────────────────────────────
+#  Event 3: Dissolution of the USSR (December 25, 1991)
+# ─────────────────────────────────────────────
+country_event = {
+	id = coldwar_ussr_collapse.3
+	title = coldwar_ussr_collapse.3.t
+	desc = coldwar_ussr_collapse.3.d
+	picture = GFX_report_event_usa_generic_3   # placeholder
+
+	is_triggered_only = yes
+
+	option = {
+		name = coldwar_ussr_collapse.3.a   # "The Soviet Union is no more."
+		set_global_flag = COC_ussr_collapsed
+		set_global_flag = COC_coldwar_ended
+
+		# Release post-Soviet states
+		# TODO Phase 2g: add release_country effects for Ukraine, Baltic states, etc.
+		# release_country = { tag = UKR }
+		# release_country = { tag = BLR }
+		# release_country = { tag = EST }
+		# release_country = { tag = LAT }
+		# release_country = { tag = LIT }
+
+		# Change SOV to RUS
+		change_tag = RUS
+
+		add_stability = -0.15
+		add_political_power = -100
+		news_event = { id = coldwar_ussr_collapse.4 days = 1 }
+	}
+}
+
+# ─────────────────────────────────────────────
+#  News Event 4: World Reacts to Soviet Collapse
+# ─────────────────────────────────────────────
+news_event = {
+	id = coldwar_ussr_collapse.4
+	title = coldwar_ussr_collapse.4.t
+	desc = coldwar_ussr_collapse.4.d
+	picture = GFX_news_event_generic_factory   # placeholder
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = coldwar_ussr_collapse.4.a   # "A new world order emerges."
+	}
+}

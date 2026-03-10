@@ -1,0 +1,38 @@
+l_english:
+ # ─── Mod Info ────────────────────────────────────────────────────────────────
+ COC_MOD_NAME: "Century of Conflict: 1936-Present"
+
+ # ─── Bookmark Names & Descriptions ──────────────────────────────────────────
+ COC_WW2_BOOKMARK_NAME: "The Gathering Storm"
+ COC_WW2_BOOKMARK_DESC: "The world stands on the brink of a catastrophic war. Adolf Hitler has remilitarized the Rhineland and the major powers of Europe are rearming. In the Far East, Japan's imperial ambitions continue to expand. The choices made in the coming years will determine the fate of the world for generations."
+
+ COC_COLDWAR_BOOKMARK_NAME: "The Cold War Begins"
+ COC_COLDWAR_BOOKMARK_DESC: "The Second World War is over, but peace remains elusive. The world has been divided into two hostile camps — the capitalist West led by the United States, and the communist East dominated by the Soviet Union. The Korean War has ended in an uneasy armistice. The nuclear arms race has begun. In every corner of the globe, the superpowers compete for influence."
+
+ COC_MODERN_BOOKMARK_NAME: "The Modern World"
+ COC_MODERN_BOOKMARK_DESC: "The Soviet Union has collapsed and the Cold War is over. A new world order is emerging, dominated by American power and globalization. But new threats loom — rogue states, terrorism, and rising powers challenge the post-Cold War settlement."
+
+ # ─── Country History Descriptions (Bookmarks) ───────────────────────────────
+ COC_USA_1936_HISTORY: "The Great Depression has shaken American confidence. President Roosevelt's New Deal programs attempt to revive the economy. The United States remains officially neutral, but events in Europe and Asia will soon demand a response."
+ COC_SOV_1936_HISTORY: "Stalin's purges have decimated the Red Army's officer corps. The Soviet Union's rapid industrialization is transforming the country, but at enormous human cost. The USSR faces enemies both real and imagined."
+ COC_GER_1936_HISTORY: "Hitler's Germany has thrown off the shackles of Versailles. The Wehrmacht is rearming rapidly, and Nazi ideology drives an increasingly aggressive foreign policy. Germany stands ready to reshape the map of Europe."
+ COC_ENG_1936_HISTORY: "The British Empire spans the globe, but its power is stretched thin. Appeasement appears to offer a path to avoiding another catastrophic war, but time is running out."
+ COC_FRA_1936_HISTORY: "France shelters behind the Maginot Line, hoping defensive fortifications can prevent another invasion. Political instability and economic troubles hamper French rearmament."
+ COC_JAP_1936_HISTORY: "Japan's imperial expansion in China continues. The military dominates politics and drives an aggressive agenda to establish a Greater East Asia Co-Prosperity Sphere."
+ COC_ITA_1936_HISTORY: "Mussolini's Italy has conquered Ethiopia and stands as a revisionist power. An alliance with Nazi Germany — the Rome-Berlin Axis — is forming."
+
+ COC_USA_1956_HISTORY: "America emerges from World War II as the world's preeminent power. The Marshall Plan has rebuilt Europe, NATO stands against Soviet expansion, and the Korean War has demonstrated American willingness to fight communist aggression."
+ COC_SOV_1956_HISTORY: "Stalin is dead. Khrushchev has denounced the cult of personality in his secret speech. The Soviet Union possesses nuclear weapons and competes with America across the globe."
+ COC_ENG_1956_HISTORY: "Britain retains its empire but its global power is waning. The humiliation of Suez will soon reveal the limits of British influence in the post-war world."
+ COC_CHI_1956_HISTORY: "Mao's China has consolidated communist rule and fought the United States to a standstill in Korea. China is charting an independent course within the communist world."
+ COC_FRA_1956_HISTORY: "France is fighting to retain its colonial empire in Algeria and Indo-China. The Fourth Republic is politically unstable, but French power remains significant."
+
+ COC_USA_2000_HISTORY: "The United States stands as the world's sole superpower following the Cold War's end. American military and economic dominance is unparalleled, but new challenges emerge from terrorism, rogue states, and rising powers."
+ COC_RUS_2000_HISTORY: "Russia has emerged from the chaos of the Soviet collapse. Under Putin, Russia is reasserting itself on the world stage, but economic weakness and military decline constrain Russian ambitions."
+ COC_CHI_2000_HISTORY: "China's economic reforms have produced decades of rapid growth. The People's Republic is becoming a major power, though it still lags far behind the United States in military and economic terms."
+ COC_GER_2000_HISTORY: "A reunified Germany is the economic powerhouse of Europe. Germany's role in NATO and the European Union makes it a central pillar of the post-Cold War order."
+ COC_FRA_2000_HISTORY: "France remains a nuclear power and permanent UN Security Council member. The European Union project, co-led by France and Germany, is transforming the continent."
+
+ # ─── Era Transition Tooltips ─────────────────────────────────────────────────
+ COC_coldwar_transition_tooltip: "The Cold War era has begun. New mechanics, focus trees, decisions, and events are now available."
+ COC_modern_transition_tooltip: "The Modern era has begun. Cold War blocs are dissolving and new global challenges emerge."

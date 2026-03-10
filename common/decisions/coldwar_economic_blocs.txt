@@ -1,0 +1,111 @@
+# Century of Conflict: Economic Bloc Decisions
+# NATO/Warsaw Pact economic integration, non-aligned movement, trade sanctions.
+
+COC_economic_blocs_category = {
+
+	COC_join_western_economic_community = {
+		icon = generic_industry
+
+		available = {
+			is_in_faction_with = USA
+			COC_is_coldwar_era = yes
+			NOT = { has_idea = COC_western_economic_bloc }
+		}
+
+		visible = {
+			COC_is_coldwar_era = yes
+			NOT = { has_idea = COC_western_economic_bloc }
+			NOT = { has_idea = COC_eastern_economic_bloc }
+		}
+
+		cost = 50
+
+		complete_effect = {
+			add_ideas = COC_western_economic_bloc
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	COC_join_eastern_economic_bloc = {
+		icon = generic_industry
+
+		available = {
+			is_in_faction_with = SOV
+			COC_is_coldwar_era = yes
+			NOT = { has_idea = COC_eastern_economic_bloc }
+		}
+
+		visible = {
+			COC_is_coldwar_era = yes
+			NOT = { has_idea = COC_western_economic_bloc }
+			NOT = { has_idea = COC_eastern_economic_bloc }
+		}
+
+		cost = 50
+
+		complete_effect = {
+			add_ideas = COC_eastern_economic_bloc
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	COC_join_non_aligned_movement = {
+		icon = generic_political_actions
+
+		available = {
+			COC_is_coldwar_era = yes
+			NOT = { is_in_faction_with = USA }
+			NOT = { is_in_faction_with = SOV }
+			NOT = { has_idea = COC_non_aligned_movement }
+		}
+
+		visible = {
+			COC_is_coldwar_era = yes
+			NOT = { has_idea = COC_western_economic_bloc }
+			NOT = { has_idea = COC_eastern_economic_bloc }
+		}
+
+		cost = 25
+
+		complete_effect = {
+			add_ideas = COC_non_aligned_movement
+			add_political_power = 15
+		}
+
+		ai_will_do = {
+			factor = 8
+		}
+	}
+
+	COC_impose_trade_sanctions = {
+		icon = generic_political_actions
+
+		available = {
+			COC_is_superpower = yes
+			COC_is_coldwar_era = yes
+			political_power > 49
+		}
+
+		visible = {
+			COC_is_coldwar_era = yes
+			COC_is_superpower = yes
+		}
+
+		cost = 50
+		days_remove = 365
+
+		complete_effect = {
+			custom_effect_tooltip = COC_sanctions_tooltip
+		}
+
+		ai_will_do = {
+			factor = 3
+		}
+	}
+}
