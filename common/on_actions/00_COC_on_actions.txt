@@ -54,10 +54,10 @@ on_actions = {
 					flag = COC_arms_race_event_fired_this_year
 					days = 365
 				}
-				random_events = {
-					100 = coldwar_nuclear_arms_race.1   # Arms race escalation
-					50  = coldwar_nuclear_arms_race.2   # Test ban treaty pressure
-					25  = coldwar_nuclear_arms_race.3   # Near-miss incident
+				random_list = {
+					100 = { country_event = { id = coldwar_nuclear_arms_race.1 } }
+					50  = { country_event = { id = coldwar_nuclear_arms_race.2 } }
+					25  = { country_event = { id = coldwar_nuclear_arms_race.3 } }
 				}
 			}
 
