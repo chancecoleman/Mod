@@ -11,3 +11,4 @@ tags = {
 }
 supported_version = "1.17.*"
 path = "/Users/chancecoleman/Desktop/Mod"
+replace_path = "common/bookmarks"
