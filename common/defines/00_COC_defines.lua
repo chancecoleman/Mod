@@ -4,6 +4,6 @@
 -- NOTE: HOI4 mods use table-merge syntax, NOT NDefines.X.Y = Z (that's base-game only).
 
 NGame = {
-	START_DATE = "1936.1.1.12"
-	END_DATE = "2050.1.1.1"
+	START_DATE = "1936.1.1.12",
+	END_DATE = "2050.1.1.1",
 }
