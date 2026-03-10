@@ -1,0 +1,23 @@
+# Century of Conflict: Technology Tags
+# Defines the Cold War technology folder and all custom tech categories.
+# HOI4 merges all files in common/technology_tags/ so this stacks on vanilla.
+
+technology_categories = {
+	# Nuclear weapons research
+	COC_nuclear_tech
+
+	# Ballistic missile research
+	COC_missile_tech
+
+	# Electronics and computing research
+	COC_electronics_tech
+}
+
+technology_folders = {
+
+	# Single folder housing all three Cold War tech tracks:
+	# nuclear weapons, ballistic missiles, electronics & computing.
+	COC_coldwar_folder = {
+		ledger = civilian
+	}
+}

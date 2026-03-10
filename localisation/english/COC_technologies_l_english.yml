@@ -1,0 +1,49 @@
+﻿l_english:
+ # Cold War Tech Folder
+ COC_coldwar_folder:0 "Cold War Technology"
+ COC_TECH_NUCLEAR_TITLE:0 "NUCLEAR WEAPONS"
+ COC_TECH_MISSILES_TITLE:0 "BALLISTIC MISSILES"
+ COC_TECH_ELECTRONICS_TITLE:0 "ELECTRONICS"
+
+ # Nuclear Track
+ COC_fission_weapons:0 "Fission Weapons"
+ COC_fission_weapons_desc:0 "Development of atomic bombs based on nuclear fission. The Manhattan Project's legacy."
+ COC_thermonuclear_weapons:0 "Thermonuclear Weapons"
+ COC_thermonuclear_weapons_desc:0 "Hydrogen bombs using nuclear fusion to achieve yields orders of magnitude greater than fission weapons."
+ COC_tactical_nuclear:0 "Tactical Nuclear Weapons"
+ COC_tactical_nuclear_desc:0 "Smaller, battlefield-deployable nuclear devices including artillery shells, depth charges, and short-range missiles."
+ COC_nuclear_doctrine_mad:0 "MAD Doctrine"
+ COC_nuclear_doctrine_mad_desc:0 "Mutually Assured Destruction: formal doctrine codifying nuclear deterrence through the guarantee of second-strike capability."
+ COC_mirv_warheads:0 "MIRV Warheads"
+ COC_mirv_warheads_desc:0 "Multiple Independently targetable Reentry Vehicles. A single ICBM can now strike multiple targets simultaneously."
+
+ # Missile Track
+ COC_ballistic_missile_early:0 "Early Ballistic Missiles"
+ COC_ballistic_missile_early_desc:0 "V-2-derived ballistic missile programs. Short-range, inaccurate but a powerful new form of strategic weapon."
+ COC_irbm:0 "Intermediate-Range Ballistic Missiles"
+ COC_irbm_desc:0 "IRBMs with ranges of 1,000-3,500 km, capable of striking across Europe or threatening the continental US from Cuba."
+ COC_icbm:0 "Intercontinental Ballistic Missiles"
+ COC_icbm_desc:0 "ICBMs with ranges exceeding 5,500 km — the ultimate deterrent, capable of striking any target on Earth within 30 minutes."
+ COC_slbm:0 "Submarine-Launched Ballistic Missiles"
+ COC_slbm_desc:0 "Nuclear missiles launched from ballistic missile submarines. The sea leg of the nuclear triad, virtually impossible to neutralize in a first strike."
+ COC_cruise_missile:0 "Cruise Missiles"
+ COC_cruise_missile_desc:0 "Terrain-hugging precision guided missiles. Highly accurate conventional strike capability that renders air-defense networks less effective."
+
+ # Electronics Track
+ COC_early_computing:0 "Early Computing"
+ COC_early_computing_desc:0 "First-generation mainframe computers. ENIAC and its successors begin automating calculations for logistics, research, and code-breaking."
+ COC_transistor_tech:0 "Transistor Technology"
+ COC_transistor_tech_desc:0 "The transistor replaces the vacuum tube, enabling smaller, faster, and more reliable electronic systems."
+ COC_satellite_intel:0 "Satellite Intelligence"
+ COC_satellite_intel_desc:0 "Reconnaissance satellites like the Corona program provide global surveillance without violating airspace."
+ COC_integrated_circuits:0 "Integrated Circuits"
+ COC_integrated_circuits_desc:0 "Miniaturization of transistors onto a single chip. Enables modern computers, precision-guided munitions, and digital communications."
+ COC_electronic_warfare:0 "Electronic Warfare"
+ COC_electronic_warfare_desc:0 "ECM and ECCM systems: jamming enemy radar, disrupting communications, and protecting your own."
+ COC_digital_comms:0 "Digital Communications"
+ COC_digital_comms_desc:0 "Secure digital networks — ARPANET's military legacy. Real-time command, control, and communications across the globe."
+
+ # Tooltip strings for special on_research_complete effects
+ COC_satellite_intel_tooltip:0 "Spy satellites reveal enemy military concentrations. Intelligence gathering dramatically improved."
+ COC_icbm_tooltip:0 "ICBMs operational. Your nation can now threaten intercontinental nuclear strikes."
+ COC_nuclear_doctrine_mad_tooltip:0 "MAD doctrine declared. Nuclear escalation now guarantees mutual annihilation — the ultimate deterrent."

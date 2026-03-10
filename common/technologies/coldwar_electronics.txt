@@ -1,105 +1,221 @@
-# Century of Conflict: Cold War Electronics & Computing Technology Tree
-# Covers computing, early telecommunications, and electronic warfare advances.
-# TODO Phase 2a: Flesh out full tree with espionage/command bonuses and GFX.
+###########################################################################
+# Century of Conflict: Electronics & Computing Technology Track
+# Track 3 in COC_coldwar_folder — columns x=6 (main), x=7 (branch)
+#
+# Layout (slotsize 70px):
+#   COC_early_computing     x=6 y=5  (~1955)
+#   COC_transistor_tech     x=6 y=7  (~1960)
+#   COC_satellite_intel     x=7 y=7  (parallel to transistor)
+#   COC_integrated_circuits x=6 y=10 (~1968)
+#   COC_electronic_warfare  x=7 y=11 (branch from ICs)
+#   COC_digital_comms       x=6 y=13 (~1975)
+###########################################################################
 
 technologies = {
 
+	# ── COC_early_computing ─────────────────────────────────────────────────
 	COC_early_computing = {
-		# Mainframe computers — early processing for logistics and code-breaking
+
 		path = {
-			leads_to_tech = COC_transistor_revolution
-			research_cost_coeff = 1.0
+			leads_to_tech = COC_transistor_tech
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = COC_satellite_intel
+			research_cost_coeff = 1
 		}
 
 		research_cost = 2.0
 		start_year = 1955
+
 		folder = {
-			name = COC_electronics_folder
-			position = { x = 0 y = 0 }
+			name = COC_coldwar_folder
+			position = { x = 6 y = 5 }
 		}
 
 		categories = {
 			COC_electronics_tech
 		}
 
+		# Early mainframes improve logistics and research
+		research_speed_factor = 0.03
+		production_speed_buildings_factor = 0.02
+
 		ai_will_do = {
-			factor = 8
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1953.1.1
+			}
 		}
 	}
 
-	COC_transistor_revolution = {
-		# Transistor-based electronics — miniaturization, more reliable systems
-		dependencies = {
-			COC_early_computing = 1
-		}
+	# ── COC_transistor_tech ─────────────────────────────────────────────────
+	COC_transistor_tech = {
+
 		path = {
 			leads_to_tech = COC_integrated_circuits
-			research_cost_coeff = 1.0
+			research_cost_coeff = 1
 		}
 
 		research_cost = 2.5
 		start_year = 1960
+
 		folder = {
-			name = COC_electronics_folder
-			position = { x = 0 y = 2 }
+			name = COC_coldwar_folder
+			position = { x = 6 y = 7 }
 		}
 
 		categories = {
 			COC_electronics_tech
 		}
 
+		# Transistors miniaturize equipment, improving coordination
+		research_speed_factor = 0.05
+		coordination_bonus = 0.03
+		encryption = 1
+
 		ai_will_do = {
-			factor = 8
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1957.1.1
+			}
 		}
 	}
 
+	# ── COC_satellite_intel ─────────────────────────────────────────────────
+	COC_satellite_intel = {
+
+		research_cost = 3.5
+		start_year = 1960
+
+		folder = {
+			name = COC_coldwar_folder
+			position = { x = 7 y = 7 }
+		}
+
+		categories = {
+			COC_electronics_tech
+		}
+
+		# Spy satellites improve intelligence on enemies
+		decryption = 2
+		recon_factor = 0.10
+		army_recon_factor = 0.10
+
+		on_research_complete = {
+			custom_effect_tooltip = COC_satellite_intel_tooltip
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1957.1.1
+			}
+		}
+	}
+
+	# ── COC_integrated_circuits ─────────────────────────────────────────────
 	COC_integrated_circuits = {
-		# Integrated circuits — semiconductor revolution, precursor to modern computing
-		dependencies = {
-			COC_transistor_revolution = 1
+
+		path = {
+			leads_to_tech = COC_electronic_warfare
+			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = COC_digital_communications
-			research_cost_coeff = 1.0
+			leads_to_tech = COC_digital_comms
+			research_cost_coeff = 1
 		}
 
 		research_cost = 3.0
 		start_year = 1968
+
 		folder = {
-			name = COC_electronics_folder
-			position = { x = 0 y = 4 }
+			name = COC_coldwar_folder
+			position = { x = 6 y = 10 }
 		}
 
 		categories = {
 			COC_electronics_tech
 		}
 
+		# ICs accelerate all technology research
+		research_speed_factor = 0.05
+		production_speed_buildings_factor = 0.03
+		coordination_bonus = 0.05
+
 		ai_will_do = {
-			factor = 8
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1965.1.1
+			}
 		}
 	}
 
-	COC_digital_communications = {
-		# Digital communications networks — precursor to the internet
-		dependencies = {
-			COC_integrated_circuits = 1
-		}
+	# ── COC_electronic_warfare ──────────────────────────────────────────────
+	COC_electronic_warfare = {
 
-		research_cost = 3.5
-		start_year = 1975
+		research_cost = 3.0
+		start_year = 1970
+
 		folder = {
-			name = COC_electronics_folder
-			position = { x = 0 y = 6 }
+			name = COC_coldwar_folder
+			position = { x = 7 y = 11 }
 		}
 
 		categories = {
 			COC_electronics_tech
 		}
 
-		# TODO: bonus to logistics and command efficiency
+		# ECM/ECCM: disrupts enemy communications and radar
+		air_superiority_efficiency = 0.05
+		encryption = 1
+		decryption = 1
+		recon_factor = 0.05
+		enemy_army_bonus_air_superiority_factor = -0.05
 
 		ai_will_do = {
-			factor = 8
+			factor = 7
+			modifier = {
+				factor = 2
+				COC_is_superpower = yes
+			}
+		}
+	}
+
+	# ── COC_digital_comms ───────────────────────────────────────────────────
+	COC_digital_comms = {
+
+		research_cost = 3.5
+		start_year = 1975
+
+		folder = {
+			name = COC_coldwar_folder
+			position = { x = 6 y = 13 }
+		}
+
+		categories = {
+			COC_electronics_tech
+		}
+
+		# Digital networks: significant coordination and command bonuses
+		research_speed_factor = 0.07
+		coordination_bonus = 0.05
+		supply_consumption_factor = -0.03
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1972.1.1
+			}
 		}
 	}
 }

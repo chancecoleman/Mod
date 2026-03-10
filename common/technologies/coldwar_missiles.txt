@@ -1,25 +1,41 @@
-# Century of Conflict: Cold War Missile Technology Tree
-# Ballistic missile progression — from early V-2 derivatives to ICBMs and SLBMs.
-# TODO Phase 2a: Flesh out full tree with range/payload modifiers and GFX.
+###########################################################################
+# Century of Conflict: Ballistic Missile Technology Track
+# Track 2 in COC_coldwar_folder — columns x=3 (main), x=4 (SLBM branch)
+#
+# Layout (slotsize 70px):
+#   COC_ballistic_missile_early x=3 y=@1950=2
+#   COC_irbm                    x=3 y=@1957=6
+#   COC_icbm                    x=3 y=@1960=7
+#   COC_slbm                    x=4 y=@1960=7  (parallel branch to ICBM)
+#   COC_cruise_missile          x=3 y=@1975=13
+###########################################################################
 
 technologies = {
 
-	COC_ballistic_missiles_early = {
-		# Early ballistic missiles — short range, limited accuracy (V-2 era)
+	# ── COC_ballistic_missile_early ─────────────────────────────────────────
+	COC_ballistic_missile_early = {
+
 		path = {
 			leads_to_tech = COC_irbm
-			research_cost_coeff = 1.0
+			research_cost_coeff = 1
 		}
 
-		research_cost = 2.5
+		research_cost = 2.0
 		start_year = 1950
+
 		folder = {
-			name = COC_missile_folder
-			position = { x = 0 y = 0 }
+			name = COC_coldwar_folder
+			position = { x = 3 y = 2 }
 		}
 
 		categories = {
 			COC_missile_tech
+		}
+
+		# Improves rocket artillery
+		rocket_artillery = {
+			soft_attack = 0.05
+			hard_attack = 0.05
 		}
 
 		ai_will_do = {
@@ -28,60 +44,45 @@ technologies = {
 				factor = 2
 				COC_is_superpower = yes
 			}
+			modifier = {
+				factor = 0
+				date < 1948.1.1
+			}
 		}
 	}
 
+	# ── COC_irbm ────────────────────────────────────────────────────────────
 	COC_irbm = {
-		# Intermediate-Range Ballistic Missiles (1000-3500km)
-		dependencies = {
-			COC_ballistic_missiles_early = 1
-		}
+
 		path = {
 			leads_to_tech = COC_icbm
-			research_cost_coeff = 1.0
+			research_cost_coeff = 1
 		}
 		path = {
 			leads_to_tech = COC_slbm
-			research_cost_coeff = 1.0
+			research_cost_coeff = 1
 		}
 
-		research_cost = 3.5
+		research_cost = 3.0
 		start_year = 1957
+
 		folder = {
-			name = COC_missile_folder
-			position = { x = 0 y = 2 }
+			name = COC_coldwar_folder
+			position = { x = 3 y = 6 }
 		}
 
 		categories = {
 			COC_missile_tech
+		}
+
+		# IRBM extends nuclear strike range significantly
+		nuclear_production_factor = 0.10
+		rocket_artillery = {
+			range = 0.15
 		}
 
 		ai_will_do = {
 			factor = 8
-		}
-	}
-
-	COC_icbm = {
-		# Intercontinental Ballistic Missiles (5500km+) — the nuclear triad land leg
-		dependencies = {
-			COC_irbm = 1
-		}
-
-		research_cost = 5.0
-		start_year = 1962
-		folder = {
-			name = COC_missile_folder
-			position = { x = 0 y = 4 }
-		}
-
-		categories = {
-			COC_missile_tech
-		}
-
-		# TODO: ICBM modifier — enables nuclear strikes on any territory
-
-		ai_will_do = {
-			factor = 10
 			modifier = {
 				factor = 3
 				COC_is_superpower = yes
@@ -89,28 +90,111 @@ technologies = {
 		}
 	}
 
-	COC_slbm = {
-		# Submarine-Launched Ballistic Missiles — the nuclear triad sea leg
-		dependencies = {
-			COC_irbm = 1
+	# ── COC_icbm ────────────────────────────────────────────────────────────
+	COC_icbm = {
+
+		path = {
+			leads_to_tech = COC_cruise_missile
+			research_cost_coeff = 1
 		}
 
-		research_cost = 5.5
+		research_cost = 4.5
 		start_year = 1960
+
 		folder = {
-			name = COC_missile_folder
-			position = { x = 2 y = 3 }
+			name = COC_coldwar_folder
+			position = { x = 3 y = 7 }
 		}
 
 		categories = {
 			COC_missile_tech
 		}
 
+		# ICBM: enables true intercontinental nuclear deterrence
+		nuclear_production_factor = 0.25
+		strategic_bomb_visibility = -0.10
+
+		on_research_complete = {
+			custom_effect_tooltip = COC_icbm_tooltip
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 4
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1958.1.1
+			}
+		}
+	}
+
+	# ── COC_slbm ────────────────────────────────────────────────────────────
+	COC_slbm = {
+
+		research_cost = 5.0
+		start_year = 1960
+
+		folder = {
+			name = COC_coldwar_folder
+			position = { x = 4 y = 7 }
+		}
+
+		categories = {
+			COC_missile_tech
+		}
+
+		# SLBM: nuclear triad sea leg, submarine effectiveness bonus
+		submarine = {
+			attack = 0.10
+			defense = 0.05
+		}
+		nuclear_production_factor = 0.15
+
 		ai_will_do = {
 			factor = 7
 			modifier = {
-				factor = 3
+				factor = 4
 				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0.5
+				NOT = { has_tech = COC_icbm }
+			}
+		}
+	}
+
+	# ── COC_cruise_missile ──────────────────────────────────────────────────
+	COC_cruise_missile = {
+
+		research_cost = 3.5
+		start_year = 1975
+
+		folder = {
+			name = COC_coldwar_folder
+			position = { x = 3 y = 13 }
+		}
+
+		categories = {
+			COC_missile_tech
+		}
+
+		# Cruise missiles: precision conventional strike capability
+		cas_damage_factor = 0.10
+		strategic_bomb_visibility = -0.15
+		air_range_factor = 0.10
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 2
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1972.1.1
 			}
 		}
 	}

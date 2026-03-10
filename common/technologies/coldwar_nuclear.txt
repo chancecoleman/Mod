@@ -1,58 +1,46 @@
-# Century of Conflict: Cold War Nuclear Technology Tree
-# Progression from fission to thermonuclear weapons and delivery systems.
-# TODO Phase 2a: Flesh out full tech tree with bonuses and GFX sprites.
+###########################################################################
+# Century of Conflict: Nuclear Weapons Technology Track
+# Track 1 in COC_coldwar_folder — columns x=0 (main chain)
+#
+# Layout (slotsize 70px):
+#   COC_fission_weapons       x=0 y=@1945=0
+#   COC_thermonuclear_weapons x=0 y=@1952=4
+#   COC_tactical_nuclear      x=0 y=@1955=5
+#   COC_nuclear_doctrine_mad  x=0 y=@1960=7
+#   COC_mirv_warheads         x=0 y=@1968=10
+###########################################################################
 
 technologies = {
 
+	# ── Year position variables (shared across all COC tech files) ──────────
+	@1945 = 0
+	@1950 = 2
+	@1952 = 4
+	@1955 = 5
+	@1957 = 6
+	@1960 = 7
+	@1963 = 8
+	@1968 = 10
+	@1970 = 11
+	@1975 = 13
+	@1977 = 14
+	@1980 = 15
+	@1985 = 17
+
+	# ── COC_fission_weapons ─────────────────────────────────────────────────
 	COC_fission_weapons = {
-		# Atomic bomb — fission-based
+
 		path = {
 			leads_to_tech = COC_thermonuclear_weapons
-			research_cost_coeff = 1.0
-		}
-		path = {
-			leads_to_tech = COC_tactical_nuclear_weapons
-			research_cost_coeff = 1.0
+			research_cost_coeff = 1
 		}
 
-		research_cost = 3.0
+		research_cost = 2.0
 		start_year = 1945
+
 		folder = {
-			name = COC_nuclear_folder
-			position = { x = 0 y = 0 }
-		}
-
-		categories = {
-			COC_nuclear_tech
-		}
-
-		nuclear_production_factor = 0.10
-
-		ai_will_do = {
-			factor = 10
-			modifier = {
-				factor = 2
-				COC_is_superpower = yes
-			}
-		}
-	}
-
-	COC_thermonuclear_weapons = {
-		# Hydrogen bomb — fusion-based, orders of magnitude more powerful
-		dependencies = {
-			COC_fission_weapons = 1
-		}
-
-		path = {
-			leads_to_tech = COC_mirv_warheads
-			research_cost_coeff = 1.0
-		}
-
-		research_cost = 4.0
-		start_year = 1952
-		folder = {
-			name = COC_nuclear_folder
-			position = { x = 0 y = 2 }
+			name = COC_coldwar_folder
+			position = { x = 0 y = @1945 }
 		}
 
 		categories = {
@@ -61,8 +49,84 @@ technologies = {
 
 		nuclear_production_factor = 0.25
 
+		on_research_complete = {
+			custom_effect_tooltip = COC_nuclear_capable_tooltip
+			set_country_flag = COC_nuclear_capable
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1944.1.1
+			}
+		}
+	}
+
+	# ── COC_thermonuclear_weapons ───────────────────────────────────────────
+	COC_thermonuclear_weapons = {
+
+		path = {
+			leads_to_tech = COC_tactical_nuclear
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = COC_nuclear_doctrine_mad
+			research_cost_coeff = 1
+		}
+
+		research_cost = 3.0
+		start_year = 1952
+
+		folder = {
+			name = COC_coldwar_folder
+			position = { x = 0 y = @1952 }
+		}
+
+		categories = {
+			COC_nuclear_tech
+		}
+
+		nuclear_production_factor = 0.50
+		strategic_bomb_visibility = -0.10
+
 		ai_will_do = {
 			factor = 8
+			modifier = {
+				factor = 3
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1950.1.1
+			}
+		}
+	}
+
+	# ── COC_tactical_nuclear ────────────────────────────────────────────────
+	COC_tactical_nuclear = {
+
+		research_cost = 2.5
+		start_year = 1955
+
+		folder = {
+			name = COC_coldwar_folder
+			position = { x = 0 y = @1955 }
+		}
+
+		categories = {
+			COC_nuclear_tech
+		}
+
+		army_attack_factor = 0.05
+		army_core_attack_factor = 0.05
+
+		ai_will_do = {
+			factor = 6
 			modifier = {
 				factor = 2
 				COC_is_superpower = yes
@@ -70,54 +134,73 @@ technologies = {
 		}
 	}
 
-	COC_tactical_nuclear_weapons = {
-		# Battlefield nuclear weapons — smaller yield, used tactically
-		dependencies = {
-			COC_fission_weapons = 1
+	# ── COC_nuclear_doctrine_mad ────────────────────────────────────────────
+	COC_nuclear_doctrine_mad = {
+
+		path = {
+			leads_to_tech = COC_mirv_warheads
+			research_cost_coeff = 1
 		}
 
-		research_cost = 3.5
-		start_year = 1954
+		research_cost = 2.5
+		start_year = 1960
+
 		folder = {
-			name = COC_nuclear_folder
-			position = { x = 2 y = 1 }
+			name = COC_coldwar_folder
+			position = { x = 0 y = @1960 }
 		}
 
 		categories = {
 			COC_nuclear_tech
 		}
 
-		# TODO: Add modifier for battlefield nuclear doctrine bonus
+		justify_war_goal_time = 0.50
+		war_support_factor = 0.05
+
+		on_research_complete = {
+			custom_effect_tooltip = COC_mad_doctrine_research_tooltip
+			if = {
+				limit = { NOT = { has_idea = COC_mad_doctrine } }
+				add_ideas = COC_mad_doctrine
+			}
+		}
 
 		ai_will_do = {
-			factor = 5
-		}
-	}
-
-	COC_mirv_warheads = {
-		# Multiple Independently targetable Reentry Vehicles
-		dependencies = {
-			COC_thermonuclear_weapons = 1
-		}
-
-		research_cost = 5.0
-		start_year = 1970
-		folder = {
-			name = COC_nuclear_folder
-			position = { x = 0 y = 4 }
-		}
-
-		categories = {
-			COC_nuclear_tech
-		}
-
-		nuclear_production_factor = 0.15
-
-		ai_will_do = {
-			factor = 6
+			factor = 10
 			modifier = {
 				factor = 3
 				COC_is_superpower = yes
+			}
+		}
+	}
+
+	# ── COC_mirv_warheads ───────────────────────────────────────────────────
+	COC_mirv_warheads = {
+
+		research_cost = 4.0
+		start_year = 1968
+
+		folder = {
+			name = COC_coldwar_folder
+			position = { x = 0 y = @1968 }
+		}
+
+		categories = {
+			COC_nuclear_tech
+		}
+
+		nuclear_production_factor = 0.75
+		strategic_bomb_visibility = -0.15
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 4
+				COC_is_superpower = yes
+			}
+			modifier = {
+				factor = 0
+				date < 1965.1.1
 			}
 		}
 	}
