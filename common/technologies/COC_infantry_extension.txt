@@ -1,24 +1,22 @@
 ###########################################################################
 # Century of Conflict: Infantry Technology Extensions
 # Adds Cold War (1956+) and Modern (2000+) sections to infantry_folder.
-# Infantry uses X=year axis (left→right), Y=track row.
-# Vanilla max X ≈ @1946=20. COC CW starts at X=22, Modern at X=40.
+# Infantry uses Y=year axis (same as all other folders).
+# Vanilla max Y = @1946 = 20. COC CW starts at Y=22, Modern at Y=40.
 #
-# X positions (year columns):
+# Y positions (year slots, continuing vanilla's 2-step spacing):
 #   @COC_1956=22  @COC_1960=24  @COC_1965=26  @COC_1970=28
 #   @COC_1975=30  @COC_1980=32  @COC_1985=34  @COC_1990=36
 #   @COC_2000=40  @COC_2005=42  @COC_2010=44  @COC_2015=46  @COC_2020=48
 #
-# Y positions (track rows — matching vanilla infantry tracks):
-#   y=0: main infantry weapons row
-#   y=2: motorized / mechanized infantry row
-#   y=4: special forces row
+# X positions (track rows — matching vanilla infantry tracks):
+#   x=0: main infantry weapons track (continues vanilla infantry_weapons_1-4)
+#   x=2: anti-tank / secondary weapons track (continues vanilla AT track)
 ###########################################################################
 
 technologies = {
 
-	# ── Year column variables ──────────────────────────────────────────────
-	@COC_1950 = 20
+	# ── Year row variables ──────────────────────────────────────────────────
 	@COC_1956 = 22
 	@COC_1960 = 24
 	@COC_1965 = 26
@@ -35,10 +33,10 @@ technologies = {
 	@COC_2020 = 48
 
 	# ══════════════════════════════════════════════════════════════════════
-	#  COLD WAR ERA (1956–1990)                    available: date > 1956.1.1
+	#  COLD WAR ERA (1956–1990)                    available: date > 1952.1.1
 	# ══════════════════════════════════════════════════════════════════════
 
-	# ── Infantry Weapons track (y=0) ──────────────────────────────────────
+	# ── Infantry Weapons track (x=0) ──────────────────────────────────────
 
 	COC_assault_rifles = {
 
@@ -52,7 +50,7 @@ technologies = {
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_1956 y = 0 }
+			position = { x = 0 y = @COC_1956 }
 		}
 
 		categories = {
@@ -64,7 +62,6 @@ technologies = {
 		}
 
 		# Intermediate-caliber assault rifles (AK-47, StG-44 derivatives)
-		custom_modifier_tooltip = COC_assault_rifles_tooltip
 		infantry = {
 			soft_attack = 0.05
 			defense = 0.03
@@ -91,7 +88,7 @@ technologies = {
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_1965 y = 0 }
+			position = { x = 0 y = @COC_1965 }
 		}
 
 		categories = {
@@ -102,12 +99,11 @@ technologies = {
 			date > 1963.1.1
 		}
 
-		# Small-caliber high-velocity rounds (M16/AK-74 era)
+		# M16/AKM era — standardized automatic rifles, lighter ammo
 		infantry = {
 			soft_attack = 0.05
 			defense = 0.03
 		}
-		recon_factor = 0.02
 
 		ai_will_do = {
 			factor = 10
@@ -130,7 +126,7 @@ technologies = {
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_1975 y = 0 }
+			position = { x = 0 y = @COC_1975 }
 		}
 
 		categories = {
@@ -141,12 +137,11 @@ technologies = {
 			date > 1973.1.1
 		}
 
-		# Night vision, laser sights, underbarrel grenade launchers
+		# Modern IWS: grenade launchers, NV optics, squad weapon systems
 		infantry = {
-			soft_attack = 0.05
+			soft_attack = 0.08
 			defense = 0.05
 		}
-		recon_factor = 0.03
 
 		ai_will_do = {
 			factor = 10
@@ -164,7 +159,7 @@ technologies = {
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_1985 y = 0 }
+			position = { x = 0 y = @COC_1985 }
 		}
 
 		categories = {
@@ -175,12 +170,11 @@ technologies = {
 			date > 1983.1.1
 		}
 
-		# Body armor, GPS equipment, thermal optics
+		# Integrated combat systems: body armor, GPS, digital radios
 		infantry = {
-			soft_attack = 0.03
+			soft_attack = 0.05
 			defense = 0.08
 		}
-		recon_factor = 0.05
 
 		ai_will_do = {
 			factor = 10
@@ -191,7 +185,7 @@ technologies = {
 		}
 	}
 
-	# ── Anti-Tank track (y=2) ─────────────────────────────────────────────
+	# ── Anti-Tank track (x=2) ─────────────────────────────────────────────
 
 	COC_atgm = {
 
@@ -200,12 +194,12 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 3.0
+		research_cost = 3.5
 		start_year = 1960
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_1960 y = 2 }
+			position = { x = 2 y = @COC_1960 }
 		}
 
 		categories = {
@@ -216,16 +210,16 @@ technologies = {
 			date > 1958.1.1
 		}
 
-		# Wire-guided ATGMs (MILAN, TOW first generation)
-		infantry = {
+		# MILAN/TOW — wire-guided ATGMs give infantry standoff AT capability
+		anti_tank = {
 			hard_attack = 0.15
 		}
-		anti_tank = {
-			hard_attack = 0.10
+		infantry = {
+			hard_attack = 0.08
 		}
 
 		ai_will_do = {
-			factor = 8
+			factor = 9
 			modifier = {
 				factor = 0
 				date < 1958.1.1
@@ -235,12 +229,12 @@ technologies = {
 
 	COC_atgm_3rd_gen = {
 
-		research_cost = 3.5
+		research_cost = 4.0
 		start_year = 1980
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_1980 y = 2 }
+			position = { x = 2 y = @COC_1980 }
 		}
 
 		categories = {
@@ -251,16 +245,16 @@ technologies = {
 			date > 1978.1.1
 		}
 
-		# Fire-and-forget ATGMs (Javelin predecessor tech)
-		infantry = {
+		# Javelin/Kornet — fire-and-forget, top-attack, defeats any armor
+		anti_tank = {
 			hard_attack = 0.20
 		}
-		anti_tank = {
-			hard_attack = 0.15
+		infantry = {
+			hard_attack = 0.10
 		}
 
 		ai_will_do = {
-			factor = 8
+			factor = 9
 			modifier = {
 				factor = 0
 				date < 1978.1.1
@@ -279,12 +273,12 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 3.5
+		research_cost = 4.0
 		start_year = 2000
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_2000 y = 0 }
+			position = { x = 0 y = @COC_2000 }
 		}
 
 		categories = {
@@ -295,12 +289,11 @@ technologies = {
 			date > 2000.1.1
 		}
 
-		# Guided grenades, smart sights, individual GPS navigation
+		# GPS-guided grenades, laser designators, networked fires
 		infantry = {
-			soft_attack = 0.08
+			soft_attack = 0.10
 			defense = 0.05
 		}
-		recon_factor = 0.05
 
 		ai_will_do = {
 			factor = 10
@@ -318,12 +311,12 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 3.5
+		research_cost = 4.0
 		start_year = 2010
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_2010 y = 0 }
+			position = { x = 0 y = @COC_2010 }
 		}
 
 		categories = {
@@ -334,13 +327,11 @@ technologies = {
 			date > 2008.1.1
 		}
 
-		# Networked battlefield system, man-portable drones, digital comms
+		# Land Warrior / Nett Warrior — digital C2 at squad level
 		infantry = {
-			soft_attack = 0.05
-			defense = 0.05
+			soft_attack = 0.08
+			defense = 0.08
 		}
-		recon_factor = 0.10
-		coordination_bonus = 0.03
 
 		ai_will_do = {
 			factor = 10
@@ -353,12 +344,12 @@ technologies = {
 
 	COC_future_soldier = {
 
-		research_cost = 4.0
+		research_cost = 5.0
 		start_year = 2020
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_2020 y = 0 }
+			position = { x = 0 y = @COC_2020 }
 		}
 
 		categories = {
@@ -369,13 +360,11 @@ technologies = {
 			date > 2018.1.1
 		}
 
-		# Exoskeleton assists, advanced protection, AI-assisted targeting
+		# Exoskeletons, AR HUDs, AI targeting assistance
 		infantry = {
-			soft_attack = 0.08
+			soft_attack = 0.12
 			defense = 0.10
-			max_organisation = 5
 		}
-		recon_factor = 0.08
 
 		ai_will_do = {
 			factor = 10
@@ -386,16 +375,14 @@ technologies = {
 		}
 	}
 
-	# ── Modern Anti-Tank (y=2) ────────────────────────────────────────────
-
 	COC_modern_atgm = {
 
-		research_cost = 4.0
+		research_cost = 4.5
 		start_year = 2000
 
 		folder = {
 			name = infantry_folder
-			position = { x = @COC_2000 y = 2 }
+			position = { x = 2 y = @COC_2000 }
 		}
 
 		categories = {
@@ -406,16 +393,16 @@ technologies = {
 			date > 2000.1.1
 		}
 
-		# Javelin-class top-attack fire-and-forget ATGMs
-		infantry = {
+		# Loitering munitions, multi-mode seekers, autonomous guidance
+		anti_tank = {
 			hard_attack = 0.25
 		}
-		anti_tank = {
-			hard_attack = 0.20
+		infantry = {
+			hard_attack = 0.15
 		}
 
 		ai_will_do = {
-			factor = 8
+			factor = 9
 			modifier = {
 				factor = 0
 				date < 2000.1.1
